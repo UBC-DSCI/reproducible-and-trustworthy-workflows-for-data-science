@@ -541,6 +541,164 @@ when we count them for each column and check:
 failures.groupby(["column", "check"]).size()  # how many failures per check
 ```
 
+## The rest of the checklist {#rest-of-checklist}
+
+The schemas above check the data one column, or one row, at a time.
+Four items on the checklist in [Data validation](0710-data-validation.qmd) need more than that:
+the file format,
+the distribution of the target,
+and the two kinds of correlation.
+Pandera has no ready-made checks for these,
+so we compute each one with a line of pandas,
+and put it in a check of our own.
+Pandera then reports it and raises an error when it fails,
+just like its own checks.
+
+Say we want to predict the `sex` of a penguin from its measurements,
+so `sex` is our target.
+
+### Correct data file format
+
+Pandera checks a data frame,
+so it can only start once the file has been read.
+A few lines of plain Python check the file first:
+that its name ends in `.csv`,
+and that pandas can read it.
+If pandas can't, `pd.read_csv` raises an error,
+which stops the script there:
+
+```python
+from pathlib import Path
+
+data_file = Path("data/raw/penguins.csv")
+if data_file.suffix != ".csv":
+    raise ValueError(f"{data_file} is not a CSV file.")
+penguins = pd.read_csv(data_file)  # raises an error if pandas can't read it
+```
+
+### Target follows the expected distribution
+
+What we expect depends on the data and the question.
+Here we expect about as many male as female penguins,
+so we check that each class makes up at least 40% of the rows.
+A check on a single column receives that column as a pandas Series,
+so `value_counts(normalize=True)` gives the share of each class.
+Pandera leaves out the missing values before it runs the check,
+so missing values of `sex` don't count as a class
+(the missing values checks above deal with those):
+
+```{python}
+target_schema = pa.DataFrameSchema({
+    "sex": pa.Column(
+        str,
+        pa.Check(
+            lambda sex: sex.value_counts(normalize=True).min() >= 0.4,
+            error="A class of the target is less than 40% of the rows."
+        ),
+        nullable=True
+    )
+})
+
+target_schema.validate(penguins)  # raises an error if the check fails
+print("The target distribution check passed.")
+```
+
+For a numeric target,
+check the values you expect for its range or its mean instead.
+If you know the share of each class to expect,
+for example from the data's documentation,
+a chi-square goodness-of-fit test (`scipy.stats.chisquare()`) is a stricter version of this check.
+
+### No anomalous correlations
+
+The last two items look at how the columns relate to each other.
+A feature whose correlation with the target is close to 1 may have been made from the target,
+which leaks the answer into the features.
+Two features whose correlation is close to 1 say the same thing twice.
+As [Data validation](0710-data-validation.qmd) explains,
+these checks must only look at the training data,
+so we split the data first.
+To keep the example short,
+we drop the rows with missing values
+and take a random 75% of the rest as the training data:
+
+```{python}
+train = penguins.dropna().sample(frac=0.75, random_state=522)
+```
+
+`.corr()` only works on numbers,
+so we first turn the target into a column of 1s (male) and 0s (female).
+`corrwith()` then gives the correlation of every numeric column with the target:
+
+```{python}
+is_male = train["sex"].eq("male").astype(int)
+train.select_dtypes("number").corrwith(is_male)
+```
+
+and `.corr()` gives the correlation of every pair of numeric columns:
+
+```{python}
+train.select_dtypes("number").corr()
+```
+
+None of them is close to 1.
+The largest, between flipper length and body mass, is 0.88.
+
+To turn these into checks,
+we write a function for each that returns the largest correlation.
+The diagonal of the correlation matrix is each column with itself,
+which is always 1,
+so we mask it before we take the largest value.
+A check given to the `checks` argument of `pa.DataFrameSchema` receives the whole data frame,
+and it can return a single `True` or `False`:
+
+```{python}
+def max_feature_target_corr(df):
+    is_male = df["sex"].eq("male").astype(int)
+    return df.select_dtypes("number").corrwith(is_male).abs().max()
+
+
+def max_feature_feature_corr(df):
+    corr = df.select_dtypes("number").corr().abs()
+    return corr.mask(np.eye(len(corr), dtype=bool)).max().max()
+
+
+correlation_schema = pa.DataFrameSchema(
+    checks=[
+        pa.Check(
+            lambda df: max_feature_target_corr(df) < 0.9,
+            error="A feature's correlation with the target is 0.9 or more."
+        ),
+        pa.Check(
+            lambda df: max_feature_feature_corr(df) < 0.9,
+            error="Two features have a correlation of 0.9 or more.",
+            raise_warning=True
+        )
+    ]
+)
+
+correlation_schema.validate(train)
+print("The correlation checks passed.")
+```
+
+The threshold of 0.9 is a choice we make,
+like the ranges in the schemas above,
+and so is what happens when a check fails.
+A feature that predicts the target almost perfectly may come from a mistake upstream,
+so that check raises an error.
+Two features that say the same thing are not wrong data,
+but they are worth a look,
+so `raise_warning=True` makes that check warn instead,
+and `validate` still returns the data frame.
+To see it,
+we add a copy of body mass in kilograms:
+
+```{python}
+train_with_copy = train.assign(body_mass_kg=train["body_mass_g"] / 1000)
+correlation_schema.validate(train_with_copy)
+print("Validated, with a warning.")
+```
+
 ## Learn more
 
 - The [Pandera documentation](https://pandera.readthedocs.io/en/stable/).

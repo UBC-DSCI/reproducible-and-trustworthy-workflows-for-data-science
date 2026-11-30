@@ -139,6 +139,193 @@ and the fraction of steps it passed:
 values.get_row_flags()  # every row, with the checks it failed
 ```
 
+## Checking column names and types
+
+`col_exists()` checks that a column is there,
+with one step for each column we give it.
+`col_schema_match()` checks the names and the types of every column at once,
+against a `pb.Schema` that lists each column with the type we expect.
+`pb.Schema(tbl=penguins)` prints the types a data frame has,
+which is a quick way to start writing one:
+
+```{python}
+schema = pb.Schema(
+    columns=[
+        ("species", "str"),
+        ("island", "str"),
+        ("bill_length_mm", "float64"),
+        ("bill_depth_mm", "float64"),
+        ("flipper_length_mm", "float64"),
+        ("body_mass_g", "float64"),
+        ("sex", "str"),
+        ("year", "int64"),
+    ]
+)
+
+columns = (
+    pb.Validate(data=penguins, label="Penguin columns")
+    .col_exists(columns=["species", "bill_length_mm", "sex"])
+    .col_schema_match(schema=schema)
+    .interrogate()
+)
+columns
+```
+
+## Checking for empty rows
+
+`rows_complete()` fails every row that has a missing value.
+To find only the rows where every value is missing,
+we write the check ourselves with `specially()`.
+It takes a function that receives the data frame
+and returns `True` or `False` for each row:
+
+```{python}
+empty = (
+    pb.Validate(data=penguins, label="Penguin empty rows")
+    .specially(
+        expr=lambda df: (~df.isna().all(axis="columns")).tolist(),
+        brief="No row is empty.",
+    )
+    .interrogate()
+)
+empty
+```
+
+## The rest of the checklist {#rest-of-checklist}
+
+Three more items on the checklist in [Data validation](0710-data-validation.qmd)
+look at the data as a whole:
+the distribution of the target,
+and the two kinds of correlation.
+pointblank has no ready-made steps for these,
+so we compute each one with a line of pandas inside `specially()`.
+For a check on the whole data frame,
+the function returns a list with a single `True` or `False`.
+
+Say we want to predict the `sex` of a penguin from its measurements,
+so `sex` is our target.
+The correlation checks must only look at the training data
+(see [Data validation](0710-data-validation.qmd)),
+so we split the data first.
+To keep the example short,
+we drop the rows with missing values
+and take a random 75% of the rest as the training data.
+Then we write a function for each check:
+
+```{python}
+import numpy as np
+
+train = penguins.dropna().sample(frac=0.75, random_state=522)
+
+
+def target_shares_ok(df):
+    """Each class of the target is at least 40% of the rows."""
+    return df["sex"].value_counts(normalize=True).min() >= 0.4
+
+
+def max_feature_target_corr(df):
+    """The largest correlation between a numeric column and the target."""
+    is_male = df["sex"].eq("male").astype(int)  # .corr() only works on numbers
+    return df.select_dtypes("number").corrwith(is_male).abs().max()
+
+
+def max_feature_feature_corr(df):
+    """The largest correlation between two numeric columns."""
+    corr = df.select_dtypes("number").corr().abs()
+    return corr.mask(np.eye(len(corr), dtype=bool)).max().max()  # skip each column with itself
+```
+
+The threshold of 0.9 is a choice we make,
+and so is what happens when a check fails.
+A feature that predicts the target almost perfectly may have been made from the target,
+which is an error.
+Two features that say the same thing are not wrong data,
+but they are worth a look,
+so we give that step its own `thresholds` with only a warning level.
+To see it fail,
+we add a copy of body mass in kilograms:
+
+```{python}
+train_with_copy = train.assign(body_mass_kg=train["body_mass_g"] / 1000)
+
+across = (
+    pb.Validate(
+        data=train_with_copy,
+        label="Penguin target and correlations",
+        thresholds=(0.01, 0.05, 0.10),  # warning, error, critical
+    )
+    .specially(
+        expr=lambda df: [bool(target_shares_ok(df))],
+        brief="Each class of the target is at least 40% of the rows.",
+    )
+    .specially(
+        expr=lambda df: [bool(max_feature_target_corr(df) < 0.9)],
+        brief="No feature has a correlation of 0.9 or more with the target.",
+    )
+    .specially(
+        expr=lambda df: [bool(max_feature_feature_corr(df) < 0.9)],
+        brief="No two features have a correlation of 0.9 or more.",
+        thresholds=pb.Thresholds(warning=0.01),  # warn, never error
+    )
+    .interrogate()
+)
+across
+```
+
+For a numeric target,
+check the values you expect for its range or its mean instead.
+If you know the share of each class to expect,
+a chi-square goodness-of-fit test (`scipy.stats.chisquare()`) is a stricter version of the target check.
+
+The last item is the file format.
+pointblank checks a data frame,
+so a few lines of plain Python check the file before pandas reads it:
+
+```python
+from pathlib import Path
+
+import pandas as pd
+
+data_file = Path("data/raw/penguins.csv")
+if data_file.suffix != ".csv":
+    raise ValueError(f"{data_file} is not a CSV file.")
+penguins = pd.read_csv(data_file)  # raises an error if pandas can't read it
+```
+
+## Stopping a script when a check fails {#stopping-a-script}
+
+A validation only reports its results.
+In a script,
+the code after `interrogate()` carries on as if every check had passed.
+To stop the script,
+call `assert_below_threshold()` after `interrogate()`.
+It raises an `AssertionError` if any step reached the level we give it,
+here `"error"`,
+and the message lists those steps.
+Our first validation has two steps at the error level:
+
+```{python}
+#| error: true
+values.assert_below_threshold(level="error")
+```
+
+The `across` validation has one failing step,
+but only at the warning level,
+so `assert_below_threshold()` lets the script carry on.
+`above_threshold()` returns `True` or `False` instead of raising an error,
+so we can use it to print a warning:
+
+```{python}
+across.assert_below_threshold(level="error")  # no step reached "error": the script carries on
+
+if across.above_threshold(level="warning"):
+    print("Warning: a check reached its warning level. See the validation report.")
+```
+
+`assert_passing()` is the strictest:
+it raises an `AssertionError` if any step has any failure at all,
+whatever the thresholds.
+
 ## Learn more
 
 - The [pointblank for Python documentation](https://posit-dev.github.io/pointblank/),
