@@ -40,9 +40,10 @@ jobs:
           cache-version: 1
 
       - name: Render Quarto
-        uses: quarto-dev/quarto-actions/render@v2
-        with:
-          path: book
+        # `make render` runs Quarto under `uv run`, which sets VIRTUAL_ENV, so
+        # reticulate (R pages with Python cells) finds the project's .venv.
+        # Plain `quarto render` leaves it unset and reticulate picks another Python.
+        run: make render
 
       # Unlike `quarto publish`, this keeps the PR previews in pr-preview/
       # and does not force-push, as the pr-preview-action README recommends.
@@ -50,7 +51,7 @@ jobs:
         # third-party action with write access: pin the SHA
         uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
-          folder: book/_book
+          folder: book/_site
           branch: gh-pages
           clean-exclude: pr-preview
           force: false
