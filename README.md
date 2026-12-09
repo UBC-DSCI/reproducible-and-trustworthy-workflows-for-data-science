@@ -28,7 +28,7 @@ Then, from the project root:
 
 ```bash
 make setup    # install the Python and R packages
-make render   # render the book into book/_book/
+make render   # render the book into book/_site/
 make preview  # preview the book, re-rendering on save
 ```
 

@@ -8,13 +8,13 @@ setup: ## Install the Python (uv) and R (renv) environments
 	Rscript -e 'renv::restore(prompt = FALSE)'
 
 preview: ## Preview the book, re-rendering on save
-	uv run quarto preview book/index.qmd --port 54321
+	uv run quarto preview book/ --port 54321
 
-render: clean ## Render the book into book/_book/
+render: clean ## Render the book into book/_site/
 	uv run quarto render book/
 
-clean: ## Remove the rendered book and render leftovers
-	rm -rf book/_book
+clean: ## Remove the rendered site and render leftovers
+	rm -rf book/_site book/_book
 	rm -rf book/lectures/*.quarto_ipynb
 	rm -rf book/lectures/*.log
 	rm -f book/lectures/penguins_to_fix.csv
