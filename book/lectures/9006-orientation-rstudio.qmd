@@ -1,25 +1,24 @@
 ---
 title: "RStudio Orientation"
-output-file: 521-rstudio-orientation-intro.html
+output-file: rstudio-orientation-intro.html
 ---
 
-## Learning Objectives
-
-{{< include ../learning_objectives/lo-ch-00-rstudio.qmd >}}
+## Learning Objectives {.unnumbered}
+{{< include ../learning_objectives/9006-orientation-rstudio.qmd >}}
 
 **Platform in focus** RStudio IDE
 
 ## What is RStudio
 
 RStudio is another integrated development environment (IDE),
-primary used for the R programming language.
+primarily used for the R programming language.
 It has all the same features of JupyterLab, but follows a
 "Four-Panel data science" layout.
 
 ![](../img/rstudio_ide.png)
 
 Many concepts in working with RStudio are similar to those in
-working in [Jupyter Lab](521-0-jupyterlab-orientation-intro.qmd)
+working in [JupyterLab](9004-orientation-jupyterlab.qmd).
 
 ## How to Access RStudio
 
@@ -28,9 +27,9 @@ as a web or desktop application.
 
 ### Online Server
 
-You can install RStudio Server locally on your machine and access it as
+You can install RStudio Server locally on your machine and access it
 as a local web application or connect to an already installed web instance.
-You can have access to a online version of the RStudio IDE on
+You can have access to an online version of the RStudio IDE on
 Posit Cloud (<https://posit.cloud/>).
 
 ### Local Machine
@@ -56,7 +55,7 @@ will write code in an editor.
 If you are using an `.R` script file,
 you can write your R code in here directly.
 You can create a new R Script file by going to `File` > `New` > `R Script`.
-If you want to mix code with prose code, you will need to use RMarkdown `.Rmd` files.
+If you want to mix code with prose, you will need to use RMarkdown `.Rmd` files.
 
 ## Using RStudio: RMarkdown Files (`.Rmd`)
 
@@ -68,7 +67,7 @@ and code is executed in code chunks.
 Most of the time in MDS, you will be working with RMarkdown files.
 You may also see Quarto documents that follow a very similar
 syntax as RMarkdown files
-(Fun fact: this website is created with Quarto).
+(this book is made with Quarto, too).
 
 You can create a new RMarkdown file by going to `File` > `New` > `R Markdown`.
 This will open a new document creation wizard.
@@ -96,7 +95,7 @@ but you can also choose to render it to another format (e.g., PDF).
 
 ### Markdown
 
-The markdown syntax is the same as you saw with Jupyter Notebook markdown cells
+The markdown syntax is the same as you saw with Jupyter Notebook markdown cells.
 
 ```{.markdown filename="Markdown cell"}
 #### Markdown Example: Heading Level Four
@@ -151,10 +150,9 @@ you can use the code directly without the markdown code chunk elements.
 ### Static figure creation
 
 To show an example of how plots are rendered,
-we will use the `seaborn` plotting package
-which is a high level interface to the more widely known `matplotlib` package.
-This is only to illustrate how plots show up in the notebook,
-rather than a tutorial on how to plot in Python,
+we will use base R's `plot()` function.
+This is only to illustrate how plots show up in the document,
+rather than a tutorial on how to plot in R,
 so I will not go into details on what these commands mean.
 
 ```{r}
@@ -177,9 +175,28 @@ plot(x, y, cex=area, col=colors()[cols])
 
 ### How to get help in RStudio
 
+Type `?` and a function's name in the Console, for example `?mean`,
+to open that function's documentation in the Help pane.
+Pressing <kbd>F1</kbd> with the cursor on a function name in the editor does the same.
+The `Help` menu links to more, including RStudio's cheatsheets.
+
+## Code snippets
+
+When you start typing `for` in an R script,
+the code completion pops up
+and its first entry says "snippet".
+A code snippet is a text macro,
+which means that you can type a short string of characters
+to insert a template or snippet of text by pressing <kbd>Tab</kbd>.
+You can see all the default snippets
+and define your own by going to
+`Tools -> Global options -> Code -> Edit snippets`.
+Snippets are available anywhere in RStudio,
+not just in R Markdown documents.
+
 ## Recommended RStudio Setup
 
-There are 2 highly recommended setting within RStudio that you should set up
+There are 2 highly recommended settings within RStudio that you should set up
 to help with reproducibility and making sure that when you
 "turn things off and turn it back on again" that you actually end up with
 a clean session.
@@ -192,3 +209,10 @@ and to never save the `.RData`
 it does not refer to its ability to load and save data as you use it).
 
 ![](../img/rstudio-global_options-general.png)
+
+If you render R Markdown or Sweave documents to PDF,
+also open the `Sweave` section of the same `Global Options` window.
+Set *Weave Rnw files using* to `knitr` instead of `Sweave`,
+and *Typeset LaTeX into PDF using* to `XeLaTeX` instead of `pdfLaTeX`.
+XeLaTeX handles Unicode characters and your computer's fonts,
+which pdfLaTeX cannot.

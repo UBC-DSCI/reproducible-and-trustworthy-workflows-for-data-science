@@ -1,6 +1,6 @@
 ---
 title: Conventions in the Book
-output-file: 521-book-conventions.html
+output-file: book-conventions.html
 # Quarto would infer this from the single `{r}` cell below, but pinning it
 # keeps the page from silently reverting to the jupyter engine if that cell is
 # ever removed — which would also change where a Python warning is reported.
@@ -33,27 +33,30 @@ You can learn more about features in the [Quarto Guide](https://quarto.org/docs/
 ## Text
 
 Body text, with **bold**, *italic*, `inline code`,
-a [link to another page](521-1-MDStools-bash-filesystem.qmd)
+a [link to another page](0120-bash-shell.qmd)
 and an [external link](https://quarto.org).
 Keyboard keys are written with `<kbd>`.
-Named keys take title case: <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Tab</kbd>,
+Named keys take title case, such as <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Tab</kbd>,
 <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Space</kbd>, <kbd>Up</kbd>,
 <kbd>Down</kbd>.
 A letter key stays lowercase unless <kbd>Shift</kbd> is genuinely part of the
 shortcut, so that an uppercase letter never implies a <kbd>Shift</kbd> that
-isn't there: <kbd>Ctrl</kbd> + <kbd>c</kbd> interrupts a command, while
+isn't there.
+<kbd>Ctrl</kbd> + <kbd>c</kbd> interrupts a command, while
 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> opens the browser console.
 The same rule reads correctly for a program that treats case as meaning,
 such as <kbd>n</kbd> and <kbd>N</kbd> in `less`.
-Enough of them to wrap, so their boxes can be checked against each other on
-neighbouring lines:
-press <kbd>Ctrl</kbd> + <kbd>c</kbd> to stop a running command,
+Here are enough of them to wrap, so their boxes can be checked against each other on
+neighbouring lines.
+Press <kbd>Ctrl</kbd> + <kbd>c</kbd> to stop a running command,
 <kbd>Ctrl</kbd> + <kbd>d</kbd> to close the shell,
 <kbd>Tab</kbd> to complete a path,
 <kbd>Up</kbd> and <kbd>Down</kbd> to walk back through your history,
 and <kbd>Ctrl</kbd> + <kbd>r</kbd> to search it.
 
 ### A third-level heading
+
+Every heading has some text before its first subheading.
 
 #### A fourth-level heading
 
@@ -71,8 +74,9 @@ and <kbd>Ctrl</kbd> + <kbd>r</kbd> to search it.
 ## Code
 
 Every static listing carries a label saying where its contents belong, and the
-copy button says whether you are meant to take it: a listing you run or paste
-has one, a listing showing what the machine said back does not.
+copy button says whether you are meant to take it.
+A listing you run or paste has one,
+and a listing showing what the machine said back does not.
 
 | You are looking at | Fence | Label | Copy button |
 |---|---|---|---|
@@ -114,9 +118,9 @@ print(penguins.head())
 requires-python = ">=3.12"
 ```
 
-A file with no language of its own. `default` is the fence for these: no
-highlighting, but still a copy button, because it is a listing you are meant to
-put somewhere:
+A file with no language of its own uses the `default` fence.
+It has no highlighting but still has a copy button,
+because it is a listing you are meant to put somewhere:
 
 ```{.default filename=".python-version"}
 3.14
@@ -266,7 +270,7 @@ ls -la
 ## Quizzes
 
 Quizzes are written in a `quizdown` fence and rendered by
-`_extensions/quizdown`, a fork of `quizdown-js` kept at
+`_extensions/UBC-MDS/quizdown`, a fork of `quizdown-js` kept at
 [UBC-MDS/quarto-quizdown-mds-ext](https://github.com/UBC-MDS/quarto-quizdown-mds-ext).
 The fence never says which kind of question it holds -- the type comes out of
 the shape of the list you write:
@@ -278,14 +282,15 @@ the shape of the list you write:
 | an unordered list of `- [ ]` and `- [x]` | multiple choice: tick every right answer |
 | an ordered list of `1. [ ]` and `1. [x]` | single choice: tick the one right answer |
 
-Three optional pieces work in all four: a `---` block of options above the
-question, a `>` blockquote under the heading, which becomes a hint behind a
-button, and a `>` blockquote indented under one answer, which becomes the
+Three optional pieces work in all four.
+A `---` block of options goes above the question.
+A `>` blockquote under the heading becomes a hint behind a button.
+A `>` blockquote indented under one answer becomes the
 feedback shown for that answer once the quiz is marked.
 
 A quiz renders into a shadow root, which is a corner of the page that no
 stylesheet can reach into from outside. So the colours below do not come from
-`styles.scss` like everything else on this page -- they come from
+`styles.scss` like everything else on this page -- they come from the UBC brand's
 `quizdown-theme.html`, which injects one stylesheet into each quiz. That is the
 thing all four of these are really here to check.
 
@@ -296,8 +301,8 @@ noticing.
 ### Matching
 
 Options, a hint and per-answer feedback, which the other three take the same
-way. An item with nothing on the left of its `::` is a distractor: it joins the
-pool of chips but matches no prompt.
+way. An item with nothing on the left of its `::` is a distractor.
+It joins the pool of chips but matches no prompt.
 
 ```quizdown
 ---
@@ -306,7 +311,7 @@ shuffle_answers: true
 
 ## Match each command to what it does
 
-> Every one of these appears in the first lecture.
+> Every one of these appears in the Bash chapter.
 
 - `pwd` :: prints the directory you are in
 
@@ -375,9 +380,14 @@ $$f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x-a}$$
 
 ## Tabsets
 
-::: {.panel-tabset}
+A command that differs between operating systems sits in a tabset
+with one tab for each shell the book supports.
+Every such tabset belongs to the same `shell` group,
+so choosing a tab in one tabset chooses it in all the others on the page.
 
-### MacOS + *nix
+::: {.panel-tabset group="shell"}
+
+## macOS and Linux
 
 The contents of one tab, which is usually a listing:
 
@@ -385,8 +395,16 @@ The contents of one tab, which is usually a listing:
 ssh-keygen -t ed25519 -C "you@example.com"
 ```
 
-### Windows
+## Windows (Git Bash)
 
-The contents of the other tab.
+```bash
+ssh-keygen -t ed25519 -C "you@example.com"
+```
+
+## Windows (PowerShell)
+
+```powershell
+ssh-keygen -t ed25519 -C "you@example.com"
+```
 
 :::
