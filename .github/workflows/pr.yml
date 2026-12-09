@@ -52,9 +52,10 @@ jobs:
 
       - name: Render Quarto
         if: github.event.action != 'closed'
-        uses: quarto-dev/quarto-actions/render@v2
-        with:
-          path: book
+        # `make render` runs Quarto under `uv run`, which sets VIRTUAL_ENV, so
+        # reticulate (R pages with Python cells) finds the project's .venv.
+        # Plain `quarto render` leaves it unset and reticulate picks another Python.
+        run: make render
 
       # Deploys book/_site/ to gh-pages under pr-preview/pr-<N>/ and comments the link,
       # or removes the preview when the PR closes.
