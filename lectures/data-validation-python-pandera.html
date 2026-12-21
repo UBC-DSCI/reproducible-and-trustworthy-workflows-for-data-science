@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>39&nbsp; Data validation: Python (Pandera) – Reproducible and Trustworthy Workflows for Data Science</title>
+<title>Data validation: Python (Pandera) – Reproducible and Trustworthy Workflows for Data Science</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -80,21 +80,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7d8bd117028268258e02b570b8863c88.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-ed57cd36e01192438454600fceb5367d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7d8bd117028268258e02b570b8863c88.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc20e840e0428c08b9ed7fa39166f24f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-df6a61aaa84e3fbc15d2b42e6c1b67e4.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dc20e840e0428c08b9ed7fa39166f24f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4f029e8b0418abcb9c8a655a095e021e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-24ee5d3ab09ab45ac644f11f51706ad3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4f029e8b0418abcb9c8a655a095e021e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9aae4a9c0ade103a0ee365703398a8f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9f88fe97d45767084c0427abd275bca5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9aae4a9c0ade103a0ee365703398a8f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quizdown-1.3.2/quizdown.js"></script>
+<script src="../site_libs/quarto-contrib/quizdown-1.3.2/quizdownKatex.js"></script>
+<script src="../site_libs/quarto-contrib/quizdown-1.3.2/quizdownHighlight.js"></script>
+<script src="../site_libs/quarto-contrib/quizdown-1.3.2/quizdown-init.js"></script>
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -120,6 +124,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <style>
+div.callout-exercise.callout {
+  border-left-color: #1C5F2E;
+}
+div.callout-exercise.callout-style-default .callout-header {
+  background-color: rgba(28, 95, 46, 0.13);
+}
+div.callout-exercise .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-exercise.callout-style-default .callout-icon::before, div.callout-exercise.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f44b' !important;
+  background-image: none;
+}
 div.callout-definition.callout {
   border-left-color: #8A6D2B;
 }
@@ -148,20 +166,6 @@ div.callout-activity.callout-style-default .callout-icon::before, div.callout-ac
   content: '\e53d' !important;
   background-image: none;
 }
-div.callout-exercise.callout {
-  border-left-color: #1C5F2E;
-}
-div.callout-exercise.callout-style-default .callout-header {
-  background-color: rgba(28, 95, 46, 0.13);
-}
-div.callout-exercise .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-exercise.callout-style-default .callout-icon::before, div.callout-exercise.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f44b' !important;
-  background-image: none;
-}
 div.callout-relevance-project.callout {
   border-left-color: #0077C8;
 }
@@ -182,7 +186,7 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="docked nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -356,38 +360,56 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Reproducible and Trustworthy Workflows for Data Science</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Full book</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../521/index.html"> 
+<span class="menu-text">DSCI 521</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UBC-DSCI/reproducible-and-trustworthy-workflows-for-data-science/"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/data-validation.html">Data Validation</a></li><li class="breadcrumb-item"><a href="../lectures/data-validation-python-pandera.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Data validation: Python (Pandera)</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/data-validation.html">Data Validation</a></li><li class="breadcrumb-item"><a href="../lectures/data-validation-python-pandera.html">Data validation: Python (Pandera)</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../">Reproducible and Trustworthy Workflows for Data Science</a> 
-        <div class="sidebar-tools-main">
-    <a href="https://github.com/UBC-DSCI/reproducible-and-trustworthy-workflows-for-data-science/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
-</div>
-    </div>
-      </div>
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -408,13 +430,19 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/data-science-workflows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">How do reproducible and trustworthy workflows impact data science?</span></span></a>
+ <span class="menu-text">How do reproducible and trustworthy workflows impact data science?</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/bash-shell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introduction to the Bash Shell</span></span></a>
+ <span class="menu-text">Introduction to the Bash Shell</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/asking-questions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Asking Effective Questions</span></a>
   </div>
 </li>
       </ul>
@@ -431,37 +459,37 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/ssh-authentication.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">SSH for authentication</span></span></a>
+ <span class="menu-text">SSH for authentication</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/git-basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Git basics: a review</span></span></a>
+ <span class="menu-text">Git basics: a review</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/git-merge-conflicts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Merge conflicts</span></span></a>
+ <span class="menu-text">Merge conflicts</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/git-ignore.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Ignoring files with <code>.gitignore</code></span></span></a>
+ <span class="menu-text">Ignoring files with <code>.gitignore</code></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/git-history.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Going back in time with Git</span></span></a>
+ <span class="menu-text">Going back in time with Git</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/git-branches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Git branches</span></span></a>
+ <span class="menu-text">Git branches</span></a>
   </div>
 </li>
       </ul>
@@ -478,31 +506,31 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-pull-requests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Pull requests</span></span></a>
+ <span class="menu-text">Pull requests</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-code-review.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Code review on GitHub</span></span></a>
+ <span class="menu-text">Code review on GitHub</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/branching-workflows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Branching workflows: GitHub flow and Git flow</span></span></a>
+ <span class="menu-text">Branching workflows: GitHub flow and Git flow</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-project-management.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Project management on GitHub</span></span></a>
+ <span class="menu-text">Project management on GitHub</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-branch-protection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Main branch protection</span></span></a>
+ <span class="menu-text">Main branch protection</span></a>
   </div>
 </li>
       </ul>
@@ -519,7 +547,7 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/filenames-project-organization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Filenames and data science project organization, Integrated development environments</span></span></a>
+ <span class="menu-text">Filenames and data science project organization, Integrated development environments</span></a>
   </div>
 </li>
       </ul>
@@ -536,73 +564,73 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Virtual environments</span></span></a>
+ <span class="menu-text">Virtual environments</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Virtual environments: Python (uv)</span></span></a>
+ <span class="menu-text">Virtual environments: Python (uv)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-install.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">uv: installing uv and managing Python</span></span></a>
+ <span class="menu-text">uv: installing uv and managing Python</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-projects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">uv: projects</span></span></a>
+ <span class="menu-text">uv: projects</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">uv: <code>uv run</code> and activating an environment</span></span></a>
+ <span class="menu-text">uv: <code>uv run</code> and activating an environment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-sharing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">uv: sharing and managing an environment</span></span></a>
+ <span class="menu-text">uv: sharing and managing an environment</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-jupyter-scripts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">uv: JupyterLab and standalone scripts</span></span></a>
+ <span class="menu-text">uv: JupyterLab and standalone scripts</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-exact-pins.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">uv: pinning exact versions</span></span></a>
+ <span class="menu-text">uv: pinning exact versions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">uv: rendering Quarto documents</span></span></a>
+ <span class="menu-text">uv: rendering Quarto documents</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-uv-other-systems.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">uv: working with other Python systems</span></span></a>
+ <span class="menu-text">uv: working with other Python systems</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-r-renv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Virtual environments: R (renv)</span></span></a>
+ <span class="menu-text">Virtual environments: R (renv)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-r-renv-description.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">renv: declaring packages in <code>DESCRIPTION</code></span></span></a>
+ <span class="menu-text">renv: declaring packages in <code>DESCRIPTION</code></span></a>
   </div>
 </li>
       </ul>
@@ -619,61 +647,61 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Introduction to containerization</span></span></a>
+ <span class="menu-text">Introduction to containerization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-running.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Using and running containers</span></span></a>
+ <span class="menu-text">Using and running containers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-building.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Customizing and building containers</span></span></a>
+ <span class="menu-text">Customizing and building containers</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Python packages with uv in an image</span></span></a>
+ <span class="menu-text">Python packages with uv in an image</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-renv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">R packages with renv in an image</span></span></a>
+ <span class="menu-text">R packages with renv in an image</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-uv-renv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Python and R in one image</span></span></a>
+ <span class="menu-text">Python and R in one image</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-docker-compose.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Containers: Docker Compose</span></span></a>
+ <span class="menu-text">Containers: Docker Compose</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-ssh-positron.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Working in a container over ssh with Positron</span></span></a>
+ <span class="menu-text">Working in a container over ssh with Positron</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-platforms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Building images for several platforms</span></span></a>
+ <span class="menu-text">Building images for several platforms</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-home-lab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Containers outside class</span></span></a>
+ <span class="menu-text">Containers outside class</span></a>
   </div>
 </li>
       </ul>
@@ -690,31 +718,31 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/data-validation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Data validation</span></span></a>
+ <span class="menu-text">Data validation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/data-validation-r-pointblank.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Data validation: R (pointblank)</span></span></a>
+ <span class="menu-text">Data validation: R (pointblank)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/data-validation-python-pandera.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Data validation: Python (Pandera)</span></span></a>
+ <span class="menu-text">Data validation: Python (Pandera)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/data-validation-python-deepchecks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Data validation: Python (Deepchecks)</span></span></a>
+ <span class="menu-text">Data validation: Python (Deepchecks)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/data-validation-python-pointblank.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Data validation: Python (pointblank)</span></span></a>
+ <span class="menu-text">Data validation: Python (pointblank)</span></a>
   </div>
 </li>
       </ul>
@@ -731,31 +759,31 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/scripts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Non-interactive scripts</span></span></a>
+ <span class="menu-text">Non-interactive scripts</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/scripts-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Non-interactive scripts: R</span></span></a>
+ <span class="menu-text">Non-interactive scripts: R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/scripts-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Non-interactive scripts: Python</span></span></a>
+ <span class="menu-text">Non-interactive scripts: Python</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/reproducible-reports-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Reproducible reports: Quarto</span></span></a>
+ <span class="menu-text">Reproducible reports: Quarto</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/semantic-line-breaks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Writing prose with semantic line breaks</span></span></a>
+ <span class="menu-text">Writing prose with semantic line breaks</span></a>
   </div>
 </li>
       </ul>
@@ -772,13 +800,13 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/pipelines-scripts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Data analysis pipelines with scripts</span></span></a>
+ <span class="menu-text">Data analysis pipelines with scripts</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/pipelines-make.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Data analysis pipelines with GNU Make</span></span></a>
+ <span class="menu-text">Data analysis pipelines with GNU Make</span></a>
   </div>
 </li>
       </ul>
@@ -795,37 +823,37 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Introduction to testing code for data science</span></span></a>
+ <span class="menu-text">Introduction to testing code for data science</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/testing-r-testthat.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Testing: R (testthat)</span></span></a>
+ <span class="menu-text">Testing: R (testthat)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/testing-python-pytest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Testing: Python (pytest)</span></span></a>
+ <span class="menu-text">Testing: Python (pytest)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/testing-images.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Testing: images</span></span></a>
+ <span class="menu-text">Testing: images</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/testing-images-python-altair.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Testing images: Python (Altair)</span></span></a>
+ <span class="menu-text">Testing images: Python (Altair)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/testing-quality.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">54</span>&nbsp; <span class="chapter-title">Testing: evaluating test suite quality</span></span></a>
+ <span class="menu-text">Testing: evaluating test suite quality</span></a>
   </div>
 </li>
       </ul>
@@ -842,37 +870,37 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">55</span>&nbsp; <span class="chapter-title">Introduction to R &amp; Python packages</span></span></a>
+ <span class="menu-text">Introduction to R &amp; Python packages</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">56</span>&nbsp; <span class="chapter-title">Packaging: Python</span></span></a>
+ <span class="menu-text">Packaging: Python</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging-python-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">57</span>&nbsp; <span class="chapter-title">Packaging: Python (uv)</span></span></a>
+ <span class="menu-text">Packaging: Python (uv)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging-python-hatch.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">58</span>&nbsp; <span class="chapter-title">Packaging: Python (Hatch)</span></span></a>
+ <span class="menu-text">Packaging: Python (Hatch)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">59</span>&nbsp; <span class="chapter-title">Packaging: R</span></span></a>
+ <span class="menu-text">Packaging: R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging-tool-philosophies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">60</span>&nbsp; <span class="chapter-title">Packaging: R and Python tool philosophies</span></span></a>
+ <span class="menu-text">Packaging: R and Python tool philosophies</span></a>
   </div>
 </li>
       </ul>
@@ -889,13 +917,13 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-testing-python-pytest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">61</span>&nbsp; <span class="chapter-title">Package testing: Python (pytest)</span></span></a>
+ <span class="menu-text">Package testing: Python (pytest)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-coverage-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">62</span>&nbsp; <span class="chapter-title">Package coverage: Python</span></span></a>
+ <span class="menu-text">Package coverage: Python</span></a>
   </div>
 </li>
       </ul>
@@ -912,37 +940,37 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/continuous-integration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">63</span>&nbsp; <span class="chapter-title">Automated testing and continuous integration</span></span></a>
+ <span class="menu-text">Automated testing and continuous integration</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-actions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">64</span>&nbsp; <span class="chapter-title">GitHub Actions</span></span></a>
+ <span class="menu-text">GitHub Actions</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-actions-matrix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">65</span>&nbsp; <span class="chapter-title">GitHub Actions: matrix workflows</span></span></a>
+ <span class="menu-text">GitHub Actions: matrix workflows</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-actions-testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">66</span>&nbsp; <span class="chapter-title">GitHub Actions: testing workflows</span></span></a>
+ <span class="menu-text">GitHub Actions: testing workflows</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-actions-case-study-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">67</span>&nbsp; <span class="chapter-title">Case study: Python CI workflow (<code>pypkgs-cookiecutter</code>’s <code>ci.yml</code>)</span></span></a>
+ <span class="menu-text">Case study: Python CI workflow (<code>pypkgs-cookiecutter</code>’s <code>ci.yml</code>)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-actions-case-study-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">68</span>&nbsp; <span class="chapter-title">Case study: R CI workflow (a simplified <code>check-release.yaml</code>)</span></span></a>
+ <span class="menu-text">Case study: R CI workflow (a simplified <code>check-release.yaml</code>)</span></a>
   </div>
 </li>
       </ul>
@@ -959,19 +987,19 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-documentation-python-sphinx.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">69</span>&nbsp; <span class="chapter-title">Package documentation: Python (Sphinx)</span></span></a>
+ <span class="menu-text">Package documentation: Python (Sphinx)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-documentation-python-great-docs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">70</span>&nbsp; <span class="chapter-title">Package documentation: Python (Great Docs)</span></span></a>
+ <span class="menu-text">Package documentation: Python (Great Docs)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-documentation-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">71</span>&nbsp; <span class="chapter-title">Package documentation: R</span></span></a>
+ <span class="menu-text">Package documentation: R</span></a>
   </div>
 </li>
       </ul>
@@ -988,43 +1016,43 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/continuous-deployment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">72</span>&nbsp; <span class="chapter-title">Deploying and publishing packages</span></span></a>
+ <span class="menu-text">Deploying and publishing packages</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/versioning-and-publishing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">73</span>&nbsp; <span class="chapter-title">Versioning and publishing packages</span></span></a>
+ <span class="menu-text">Versioning and publishing packages</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/continuous-deployment-python-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">74</span>&nbsp; <span class="chapter-title">Continuous deployment: Python (uv)</span></span></a>
+ <span class="menu-text">Continuous deployment: Python (uv)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/continuous-deployment-python-hatch-quartodoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">75</span>&nbsp; <span class="chapter-title">Continuous deployment: Python (Hatch and quartodoc)</span></span></a>
+ <span class="menu-text">Continuous deployment: Python (Hatch and quartodoc)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/continuous-deployment-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">76</span>&nbsp; <span class="chapter-title">Continuous deployment: R</span></span></a>
+ <span class="menu-text">Continuous deployment: R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-peer-review.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">77</span>&nbsp; <span class="chapter-title">Package peer review</span></span></a>
+ <span class="menu-text">Package peer review</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-versioning-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">78</span>&nbsp; <span class="chapter-title">Package versioning: Python</span></span></a>
+ <span class="menu-text">Package versioning: Python</span></a>
   </div>
 </li>
       </ul>
@@ -1041,7 +1069,7 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/copyright-licenses.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">79</span>&nbsp; <span class="chapter-title">Copyright and licenses</span></span></a>
+ <span class="menu-text">Copyright and licenses</span></a>
   </div>
 </li>
       </ul>
@@ -1058,7 +1086,120 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/reproducibility-wrap-up.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">80</span>&nbsp; <span class="chapter-title">Workflows for reproducible and trustworthy data science wrap-up</span></span></a>
+ <span class="menu-text">Workflows for reproducible and trustworthy data science wrap-up</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../parts/from-521.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">From DSCI 521, being merged</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="true" aria-label="Toggle section: From DSCI 521, being merged">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-mdstools-bash-filesystem.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to MDS software and Bash</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-git-github-ssh-basic-workflow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to version control with Git and GitHub</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-appendix-week1-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Week 1 Review</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-quarto-github-pages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Quarto and Github Pages</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-rmarkdown-quarto-slides-ghpages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quarto, RMarkdown, and Jupyter Slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-git-history-merge-conflicts-stash.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Git: History, Conflicts, and Ignores</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-rstudio-projects-notebooks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RStudio Projects and Literate Programming Documents</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-virtual-environments-uv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Virtual Environments: Python + uv</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-virtual-environments-renv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Virtual Environments: R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-regex-filenames-project-organization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Organization of Data Science projects and some useful tools</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-regex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Introduction to Regular Expressions (RegEx)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-appendix-git_config.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Git Configuration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-appendix-semantic_line_breaks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semantic Line Breaks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-appendix-rmarkdown_tips.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R Markdown Tips</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-appendix-xaringan_slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Xaringan Slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-virtual-environments-conda.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Virtual Environments: Python + Conda</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/521-appendix-mds_conda_environment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MDS Conda Python Environment</span></a>
   </div>
 </li>
       </ul>
@@ -1066,40 +1207,64 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../parts/appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-18-label">Appendix</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="true" aria-label="Toggle section: Appendix">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Appendix</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="true" aria-label="Toggle section: Appendix">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/book-conventions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conventions in the Book</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/jupyterlab-orientation-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JupyterLab Orientation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/rstudio-orientation-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RStudio Orientation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/positron-orientation-intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Positron Orientation</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/functions-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">81</span>&nbsp; <span class="chapter-title">Defining functions in Python</span></span></a>
+ <span class="menu-text">Defining functions in Python</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/functions-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">82</span>&nbsp; <span class="chapter-title">Defining functions in R</span></span></a>
+ <span class="menu-text">Defining functions in R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/non-standard-evaluation-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">83</span>&nbsp; <span class="chapter-title">Non-standard evaluation in R</span></span></a>
+ <span class="menu-text">Non-standard evaluation in R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/reproducible-reports-rmarkdown-jupyter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">84</span>&nbsp; <span class="chapter-title">Reproducible reports: R Markdown and Jupyter</span></span></a>
+ <span class="menu-text">Reproducible reports: R Markdown and Jupyter</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/quarto-github-pages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">85</span>&nbsp; <span class="chapter-title">Quarto and GitHub Pages</span></span></a>
+ <span class="menu-text">Quarto and GitHub Pages</span></a>
   </div>
 </li>
       </ul>
@@ -1107,46 +1272,46 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../parts/archive.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-19-label">Archive</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="true" aria-label="Toggle section: Archive">
+ <span class="menu-text" id="quarto-sidebar-section-20-label">Archive</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="true" aria-label="Toggle section: Archive">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-conda.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">86</span>&nbsp; <span class="chapter-title">Virtual environments: Python (conda)</span></span></a>
+ <span class="menu-text">Virtual environments: Python (conda)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/virtual-environments-python-conda-lock.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">87</span>&nbsp; <span class="chapter-title">Virtual environments: Python (conda-lock)</span></span></a>
+ <span class="menu-text">Virtual environments: Python (conda-lock)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/containers-building-conda.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">88</span>&nbsp; <span class="chapter-title">Building images with conda</span></span></a>
+ <span class="menu-text">Building images with conda</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging-python-poetry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">89</span>&nbsp; <span class="chapter-title">Packaging: Python (Poetry)</span></span></a>
+ <span class="menu-text">Packaging: Python (Poetry)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/continuous-deployment-python-poetry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">90</span>&nbsp; <span class="chapter-title">Continuous deployment: Python (Poetry)</span></span></a>
+ <span class="menu-text">Continuous deployment: Python (Poetry)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-documentation-python-quartodoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">91</span>&nbsp; <span class="chapter-title">Package documentation: Python (quartodoc)</span></span></a>
+ <span class="menu-text">Package documentation: Python (quartodoc)</span></a>
   </div>
 </li>
       </ul>
@@ -1156,38 +1321,14 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
-   
-  <ul>
-  <li><a href="#introduction-to-pythons-pandera" id="toc-introduction-to-pythons-pandera" class="nav-link active" data-scroll-target="#introduction-to-pythons-pandera"><span class="header-section-number">39.1</span> Introduction to Python’s Pandera</a>
-  <ul class="collapse">
-  <li><a href="#validating-data-with-pandera" id="toc-validating-data-with-pandera" class="nav-link" data-scroll-target="#validating-data-with-pandera"><span class="header-section-number">39.1.1</span> Validating data with Pandera</a></li>
-  <li><a href="#dataframe-schema" id="toc-dataframe-schema" class="nav-link" data-scroll-target="#dataframe-schema"><span class="header-section-number">39.1.2</span> Dataframe schema</a></li>
-  <li><a href="#data-validation" id="toc-data-validation" class="nav-link" data-scroll-target="#data-validation"><span class="header-section-number">39.1.3</span> Data validation</a></li>
-  <li><a href="#handling-invalid-data" id="toc-handling-invalid-data" class="nav-link" data-scroll-target="#handling-invalid-data"><span class="header-section-number">39.1.4</span> Handling invalid data</a></li>
-  <li><a href="#dropping-invalid-observations" id="toc-dropping-invalid-observations" class="nav-link" data-scroll-target="#dropping-invalid-observations"><span class="header-section-number">39.1.5</span> Dropping invalid observations</a></li>
-  <li><a href="#writing-data-validation-logs" id="toc-writing-data-validation-logs" class="nav-link" data-scroll-target="#writing-data-validation-logs"><span class="header-section-number">39.1.6</span> Writing data validation logs</a></li>
-  </ul></li>
-  <li><a href="#validating-a-real-data-set" id="toc-validating-a-real-data-set" class="nav-link" data-scroll-target="#validating-a-real-data-set"><span class="header-section-number">39.2</span> Validating a real data set</a></li>
-  <li><a href="#rest-of-checklist" id="toc-rest-of-checklist" class="nav-link" data-scroll-target="#rest-of-checklist"><span class="header-section-number">39.3</span> The rest of the checklist</a>
-  <ul class="collapse">
-  <li><a href="#correct-data-file-format" id="toc-correct-data-file-format" class="nav-link" data-scroll-target="#correct-data-file-format"><span class="header-section-number">39.3.1</span> Correct data file format</a></li>
-  <li><a href="#target-follows-the-expected-distribution" id="toc-target-follows-the-expected-distribution" class="nav-link" data-scroll-target="#target-follows-the-expected-distribution"><span class="header-section-number">39.3.2</span> Target follows the expected distribution</a></li>
-  <li><a href="#no-anomalous-correlations" id="toc-no-anomalous-correlations" class="nav-link" data-scroll-target="#no-anomalous-correlations"><span class="header-section-number">39.3.3</span> No anomalous correlations</a></li>
-  </ul></li>
-  <li><a href="#learn-more" id="toc-learn-more" class="nav-link" data-scroll-target="#learn-more"><span class="header-section-number">39.4</span> Learn more</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/data-validation.html">Data Validation</a></li><li class="breadcrumb-item"><a href="../lectures/data-validation-python-pandera.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Data validation: Python (Pandera)</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/data-validation.html">Data Validation</a></li><li class="breadcrumb-item"><a href="../lectures/data-validation-python-pandera.html">Data validation: Python (Pandera)</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Data validation: Python (Pandera)</span></h1>
+<h1 class="title">Data validation: Python (Pandera)</h1>
 </div>
 
 
@@ -1204,8 +1345,8 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 </header>
 
 
-<section id="introduction-to-pythons-pandera" class="level2" data-number="39.1">
-<h2 data-number="39.1" class="anchored" data-anchor-id="introduction-to-pythons-pandera"><span class="header-section-number">39.1</span> Introduction to Python’s Pandera</h2>
+<section id="introduction-to-pythons-pandera" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-pythons-pandera">Introduction to Python’s Pandera</h2>
 <p>Python’s <a href="https://pandera.readthedocs.io/en/stable/">Pandera</a> is a package designed to make data validation/checking of dataframes and other dataframe-like objects easy, readable, and robust. Key features of Pandera that we will discuss include:</p>
 <ul>
 <li>Define a data schema and use it to validate dataframes and other dataframe-like objects</li>
@@ -1215,17 +1356,17 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 <li>Handle invalid data in a number of ways, including throwing errors, writing data validation logs, and dropping observations that are invalid</li>
 </ul>
 <p>The <a href="https://pandera.readthedocs.io/en/stable/">Pandera documentation</a> is the reference for everything in this chapter, and the place to look for the features we do not cover.</p>
-<section id="validating-data-with-pandera" class="level3" data-number="39.1.1">
-<h3 data-number="39.1.1" class="anchored" data-anchor-id="validating-data-with-pandera"><span class="header-section-number">39.1.1</span> Validating data with Pandera</h3>
+<section id="validating-data-with-pandera" class="level3">
+<h3 class="anchored" data-anchor-id="validating-data-with-pandera">Validating data with Pandera</h3>
 <p>In the simplest use case, Pandera can be used to validate data by first defining an instance of the <code>DataFrameSchema</code> class. This object specifies the properties we expect (and thus would like to check) for our dataframe index and columns. After the <code>DataFrameSchema</code> instance has been created and defined, the <code>DataFrameSchema.validate</code> method can be applied to a <code>pandas.DataFrame</code> instance to validate, or check, all of the properties we specified that we expect for our dataframe index and columns in the <code>DataFrameSchema</code> instance.</p>
 </section>
-<section id="dataframe-schema" class="level3" data-number="39.1.2">
-<h3 data-number="39.1.2" class="anchored" data-anchor-id="dataframe-schema"><span class="header-section-number">39.1.2</span> Dataframe schema</h3>
+<section id="dataframe-schema" class="level3">
+<h3 class="anchored" data-anchor-id="dataframe-schema">Dataframe schema</h3>
 <p>When we create an instance of the <code>DataFrameSchema</code> class, we can specify the properties we expect (and thus would like to check) for our dataframe index and columns.</p>
 <section id="creating-pa.dataframeschema-and-setting-required-columns" class="level4">
 <h4 class="anchored" data-anchor-id="creating-pa.dataframeschema-and-setting-required-columns">Creating <code>pa.DataFrameSchema</code> and setting required columns</h4>
 <p>To create an instance of the <code>DataFrameSchema</code> class, we first import the Pandera package using the alias <code>pa</code>, and then call <code>pa.DataFrameSchema</code>. Below we demonstrate creating an instance of the <code>DataFrameSchema</code> class for the first two columns of the <a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">Wisconsin Breast Cancer data set</a> from the <a href="https://archive.ics.uci.edu/">UCI Machine Learning Repository</a> (Dua and Graff 2017).</p>
-<div id="432ac4fc" class="cell" data-execution_count="1">
+<div id="7af92f95" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandera.pandas <span class="im">as</span> pa</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1264,7 +1405,7 @@ Note
 <p>The Pandera documentation recommends the built-in Python types for common data types, which is what we use in this chapter.</p>
 <p>See the Pandera <a href="https://pandera.readthedocs.io/en/stable/dtype_validation.html#dtype-validation">Data Type Validation docs</a> for details beyond what we present here.</p>
 <p>If we continue our example from above, we can specify that we expect the <code>class</code> column to be a string and the <code>mean_radius</code> column to be a float as shown below:</p>
-<div id="f52bec70" class="cell" data-execution_count="2">
+<div id="7b8239d7" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>),</span>
@@ -1276,7 +1417,7 @@ Note
 <section id="missingnessnull-values" class="level4">
 <h4 class="anchored" data-anchor-id="missingnessnull-values">Missingness/null values</h4>
 <p>By default, Column objects assume there should be no null/missing values. If you want to allow missing values, you need to set <code>nullable=True</code> in the column constructor. We demonstrate that below for the <code>mean_radius</code> column of our working example. Note that we do not set this to be true for our class column as we likely do not want to be working with observations where the target/response variable is missing.</p>
-<div id="4e5409ee" class="cell" data-execution_count="3">
+<div id="f47e0e2b" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>),</span>
@@ -1299,7 +1440,7 @@ Note
 </div>
 </div>
 <p>By default, Pandera removes missing values before it runs a check, so a check that counts missing values would never see any. Setting <code>ignore_na=False</code> makes Pandera give the check every value, missing or not (see <a href="https://pandera.readthedocs.io/en/stable/checks.html#handling-null-values">Handling null values</a> in the Pandera documentation).</p>
-<div id="70967661" class="cell" data-execution_count="4">
+<div id="6ea19456" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>),</span>
@@ -1329,7 +1470,7 @@ Note
 <section id="checking-values-in-columns" class="level4">
 <h4 class="anchored" data-anchor-id="checking-values-in-columns">Checking values in columns</h4>
 <p>Pandera’s <code>pa.Check</code> class is useful for checking values within columns. For any type of data, there is usually some reasonable range of values that we would expect. These usually come from domain knowledge about the data. For example, a column named <code>age</code> for a data set about adult human patients’ age in years should probably be an integer and have a range of values between 18 and 122 (<a href="https://en.wikipedia.org/wiki/List_of_the_verified_oldest_people#cite_note-5">the oldest person whose age has ever been independently verified</a>). To specify a check for a range like this, we can use the <code>pa.Check.between</code> method. We demonstrate how to do this below with our working example to check that the <code>mean_radius</code> values are between 5 and 45, inclusive.</p>
-<div id="bceab0a3" class="cell" data-execution_count="5">
+<div id="abfd0fdd" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>),</span>
@@ -1338,7 +1479,7 @@ Note
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>In our working example, we might also want to check that the <code>class</code> column only contains the strings we think are acceptable for our category label, which would be <code>"Benign"</code> and <code>"Malignant"</code>. We can do this using the <code>pa.Check.isin</code> method, which we demonstrate below:</p>
-<div id="1a7715b2" class="cell" data-execution_count="6">
+<div id="feb9955c" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>, pa.Check.isin([<span class="st">"Benign"</span>, <span class="st">"Malignant"</span>])),</span>
@@ -1359,7 +1500,7 @@ Note
 <section id="duplicates" class="level4">
 <h4 class="anchored" data-anchor-id="duplicates">Duplicates</h4>
 <p>To check for duplicate rows, we list the columns that should be unique together in the <code>unique</code> argument of <code>pa.DataFrameSchema</code> (see <a href="https://pandera.readthedocs.io/en/stable/dataframe_schemas.html#validating-the-joint-uniqueness-of-columns">Validating the joint uniqueness of columns</a> in the Pandera documentation). Listing every column means that no two rows can be identical. We also set <code>report_duplicates="exclude_first"</code>, so that Pandera treats the first copy of a row as valid and only reports the rows that repeat it:</p>
-<div id="0afbdf7d" class="cell" data-execution_count="7">
+<div id="04ddd16f" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>, pa.Check.isin([<span class="st">"Benign"</span>, <span class="st">"Malignant"</span>])),</span>
@@ -1374,7 +1515,7 @@ Note
 <h4 class="anchored" data-anchor-id="empty-observations">Empty observations</h4>
 <p>Pandera has no built-in check for rows where every value is missing, so we write our own check with <code>pa.Check</code>. A check given to the <code>checks</code> argument of <code>pa.DataFrameSchema</code> receives the whole data frame, and should return one <code>True</code> or <code>False</code> for each row, so that Pandera can report which rows failed (see <a href="https://pandera.readthedocs.io/en/stable/checks.html#wide-checks">Wide checks</a> in the Pandera documentation). <code>df.isna().all(axis="columns")</code> is <code>True</code> for each row where the value in every column is missing, so <code>~df.isna().all(axis="columns")</code> is <code>True</code> for every row that is not empty.</p>
 <p>By default, Pandera removes every row that contains a missing value before it runs a check on the whole data frame, which would hide exactly the rows we are looking for. Setting <code>ignore_na=False</code> makes Pandera run the check on every row (see <a href="https://pandera.readthedocs.io/en/stable/checks.html#handling-null-values">Handling null values</a>):</p>
-<div id="96004b8b" class="cell" data-execution_count="8">
+<div id="67a93ade" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>, pa.Check.isin([<span class="st">"Benign"</span>, <span class="st">"Malignant"</span>])),</span>
@@ -1393,12 +1534,12 @@ Note
 </div>
 </section>
 </section>
-<section id="data-validation" class="level3" data-number="39.1.3">
-<h3 data-number="39.1.3" class="anchored" data-anchor-id="data-validation"><span class="header-section-number">39.1.3</span> Data validation</h3>
+<section id="data-validation" class="level3">
+<h3 class="anchored" data-anchor-id="data-validation">Data validation</h3>
 <p>Once we have specified the properties we expect (and thus would like to check) for our dataframe index and columns by creating an instance of <code>pa.DataFrameSchema</code>, we can use the <code>pa.DataFrameSchema.validate</code> method on a dataframe to check if the dataframe is valid considering the schema we specified.</p>
 <p>To demonstrate this, below we create two very simple versions of the Wisconsin Breast Cancer data set, one which we expect to pass our validation checks, and one where we introduce four data anomalies that should cause some checks to fail.</p>
 <p>First, we create two data frames:</p>
-<div id="24925dda" class="cell" data-execution_count="9">
+<div id="d349e72b" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>valid_data <span class="op">=</span> pd.DataFrame({</span>
@@ -1412,7 +1553,7 @@ Note
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Let’s see what happens when we apply <code>pa.DataFrameSchema.validate</code> to our valid data:</p>
-<div id="8c268c05" class="cell" data-execution_count="10">
+<div id="c9486c01" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>schema.validate(valid_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
@@ -1449,7 +1590,7 @@ Note
 </div>
 </div>
 <p>It returns a dataframe and does not throw an error. Excellent! What happens when we pass clearly invalid data?</p>
-<div id="9cbd1177" class="cell" data-execution_count="11">
+<div id="180268e8" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>schema.validate(invalid_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -1555,7 +1696,7 @@ Note
 1  Benign          6.0</code></pre>
 <p>The error arose because row <code>1</code> of our <code>invalid_data</code> is a copy of row <code>0</code>, and we specified in our <code>pa.DataFrameSchema</code> instance that the <code>class</code> and <code>mean_radius</code> columns must be unique together.</p>
 <p>What about the other errors we expect from our invalid data? For example, the <code>class</code> column contains the string <code>"benign"</code>, but we only accept <code>"Benign"</code> and <code>"Malignant"</code>; there’s a value of <code>-9999</code> in the <code>mean_radius</code> column that is well outside of the range we said was valid in the schema (5, 45); and we have an empty row as well. Why are these validation errors not reported? Pandera’s default is to throw an error after the first instance of non-valid data. To change this behavior, we can set <code>lazy=True</code>. When we do this, we see that all errors get reported.</p>
-<div id="625544af" class="cell" data-execution_count="12">
+<div id="b62e123e" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>schema.validate(invalid_data, lazy<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -1656,12 +1797,12 @@ Note
 </div>
 </div>
 </section>
-<section id="handling-invalid-data" class="level3" data-number="39.1.4">
-<h3 data-number="39.1.4" class="anchored" data-anchor-id="handling-invalid-data"><span class="header-section-number">39.1.4</span> Handling invalid data</h3>
+<section id="handling-invalid-data" class="level3">
+<h3 class="anchored" data-anchor-id="handling-invalid-data">Handling invalid data</h3>
 <p>By default, Pandera will throw an error when a check is not passed. Depending on your situation, this can be a desired expected behavior (e.g., a static data analysis published in a report) or a very undesired behavior that could potentially be dangerous (e.g., an autonomous driving application). In the latter case, we would want to do something different than throw an error. Possibilities we will cover here include dropping invalid observations and writing log files that report the errors.</p>
 </section>
-<section id="dropping-invalid-observations" class="level3" data-number="39.1.5">
-<h3 data-number="39.1.5" class="anchored" data-anchor-id="dropping-invalid-observations"><span class="header-section-number">39.1.5</span> Dropping invalid observations</h3>
+<section id="dropping-invalid-observations" class="level3">
+<h3 class="anchored" data-anchor-id="dropping-invalid-observations">Dropping invalid observations</h3>
 <p>In an in-production system, dropping non-valid data could be a reasonable path forward instead of throwing an error. Another situation where this might be a reasonable thing to do is when training a machine learning model with a million observations. You don’t want to throw an error in the middle of training if only one observation is invalid!</p>
 <p>To change the behavior of <code>pa.DataFrameSchema.validate</code> to instead return a dataframe with the invalid rows dropped, we need to do two things:</p>
 <ol type="1">
@@ -1669,7 +1810,7 @@ Note
 <li>add <code>lazy=True</code> to our call to the <code>pa.DataFrameSchema.validate</code> method</li>
 </ol>
 <p>Below we demonstrate this with our working example.</p>
-<div id="9a7818a3" class="cell" data-execution_count="13">
+<div id="4b68fd9c" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>schema <span class="op">=</span> pa.DataFrameSchema(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    {</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"class"</span>: pa.Column(<span class="bu">str</span>, pa.Check.isin([<span class="st">"Benign"</span>, <span class="st">"Malignant"</span>]), nullable<span class="op">=</span><span class="va">True</span>),</span>
@@ -1714,10 +1855,10 @@ Note
 </div>
 <p>Notice that Pandera also dropped the duplicate row and the empty row. It can do that because both <code>unique</code> and our empty row check tell Pandera exactly which rows failed. A check that returns a single <code>True</code> or <code>False</code> for the whole data frame, such as <code>lambda df: ~df.duplicated().any()</code>, cannot tell Pandera which rows to drop, and recent versions of Pandera stop with an error if you combine one with <code>drop_invalid_rows=True</code>.</p>
 </section>
-<section id="writing-data-validation-logs" class="level3" data-number="39.1.6">
-<h3 data-number="39.1.6" class="anchored" data-anchor-id="writing-data-validation-logs"><span class="header-section-number">39.1.6</span> Writing data validation logs</h3>
+<section id="writing-data-validation-logs" class="level3">
+<h3 class="anchored" data-anchor-id="writing-data-validation-logs">Writing data validation logs</h3>
 <p>Is removing the rows sufficient? Not at all! A human should be told that there was invalid data so that upstream data collection, cleaning, and transformation processes can be reviewed to minimize the chances of future invalid data. One way to do this is to again specify <code>lazy=True</code> so that all errors can be observed and reported. Then we can get the <code>SchemaErrors</code> and write them to a log file. We show below how to do this for our working example so that the valid rows are returned as a dataframe named <code>validated_data</code> and the errors are logged as a file called <code>validation_errors.log</code>:</p>
-<div id="737ce22c" class="cell" data-execution_count="14">
+<div id="91eabdd7" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> logging</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1772,10 +1913,10 @@ Note
 </div>
 </section>
 </section>
-<section id="validating-a-real-data-set" class="level2" data-number="39.2">
-<h2 data-number="39.2" class="anchored" data-anchor-id="validating-a-real-data-set"><span class="header-section-number">39.2</span> Validating a real data set</h2>
+<section id="validating-a-real-data-set" class="level2">
+<h2 class="anchored" data-anchor-id="validating-a-real-data-set">Validating a real data set</h2>
 <p>The examples above use small data frames that we made up to show each feature. Here we validate a real data set, the Palmer penguins data, which records measurements of 344 penguins from three islands in Antarctica. We check the same rules as <a href="../lectures/data-validation-python-pointblank.html">Data validation: Python (pointblank)</a>, so you can compare the two packages.</p>
-<div id="8940a0f9" class="cell" data-execution_count="15">
+<div id="7f218ede" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> palmerpenguins <span class="im">import</span> load_penguins</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> load_penguins()</span>
@@ -1798,7 +1939,7 @@ Note
 </div>
 <p><code>pa.Check.in_range</code> is another name for <code>pa.Check.between</code>, and it is the name Pandera uses when it reports a failure.</p>
 <p>Setting <code>lazy=True</code> does not stop Pandera from raising an error. It makes Pandera run every check first, and then raise a single <code>SchemaErrors</code> (plural) that holds all of the failures, instead of the <code>SchemaError</code> (singular) it raises at the first failure. We catch that error with <code>try</code> and <code>except</code> to get its <code>failure_cases</code>, a data frame with one row for each failing value. Any other kind of error is not caught, and stops the code as usual. When the data passes every check, nothing is raised, so we start with an empty data frame of failures:</p>
-<div id="5e632027" class="cell" data-execution_count="16">
+<div id="0d56bed2" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>failures <span class="op">=</span> pd.DataFrame()  <span class="co"># stays empty if every check passes</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># lazy=True collects every failure instead of stopping at the first one</span></span>
@@ -1932,7 +2073,7 @@ Note
 </div>
 </div>
 <p>A long list of failures is easier to read when we count them for each column and check:</p>
-<div id="e968803a" class="cell" data-execution_count="17">
+<div id="7e5a45d9" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>failures.groupby([<span class="st">"column"</span>, <span class="st">"check"</span>]).size()  <span class="co"># how many failures per check</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
 <pre><code>column             check                        
@@ -1944,12 +2085,12 @@ dtype: int64</code></pre>
 </div>
 </div>
 </section>
-<section id="rest-of-checklist" class="level2" data-number="39.3">
-<h2 data-number="39.3" class="anchored" data-anchor-id="rest-of-checklist"><span class="header-section-number">39.3</span> The rest of the checklist</h2>
+<section id="rest-of-checklist" class="level2">
+<h2 class="anchored" data-anchor-id="rest-of-checklist">The rest of the checklist</h2>
 <p>The schemas above check the data one column, or one row, at a time. Four items on the checklist in <a href="../lectures/data-validation.html">Data validation</a> need more than that: the file format, the distribution of the target, and the two kinds of correlation. Pandera has no ready-made checks for these, so we compute each one with a line of pandas, and put it in a check of our own. Pandera then reports it and raises an error when it fails, just like its own checks.</p>
 <p>Say we want to predict the <code>sex</code> of a penguin from its measurements, so <code>sex</code> is our target.</p>
-<section id="correct-data-file-format" class="level3" data-number="39.3.1">
-<h3 data-number="39.3.1" class="anchored" data-anchor-id="correct-data-file-format"><span class="header-section-number">39.3.1</span> Correct data file format</h3>
+<section id="correct-data-file-format" class="level3">
+<h3 class="anchored" data-anchor-id="correct-data-file-format">Correct data file format</h3>
 <p>Pandera checks a data frame, so it can only start once the file has been read. A few lines of plain Python check the file first: that its name ends in <code>.csv</code>, and that pandas can read it. If pandas can’t, <code>pd.read_csv</code> raises an error, which stops the script there:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1958,10 +2099,10 @@ dtype: int64</code></pre>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"</span><span class="sc">{</span>data_file<span class="sc">}</span><span class="ss"> is not a CSV file."</span>)</span>
 <span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> pd.read_csv(data_file)  <span class="co"># raises an error if pandas can't read it</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="target-follows-the-expected-distribution" class="level3" data-number="39.3.2">
-<h3 data-number="39.3.2" class="anchored" data-anchor-id="target-follows-the-expected-distribution"><span class="header-section-number">39.3.2</span> Target follows the expected distribution</h3>
+<section id="target-follows-the-expected-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="target-follows-the-expected-distribution">Target follows the expected distribution</h3>
 <p>What we expect depends on the data and the question. Here we expect about as many male as female penguins, so we check that each class makes up at least 40% of the rows. A check on a single column receives that column as a pandas Series, so <code>value_counts(normalize=True)</code> gives the share of each class. Pandera leaves out the missing values before it runs the check, so missing values of <code>sex</code> don’t count as a class (the missing values checks above deal with those):</p>
-<div id="864c821a" class="cell" data-execution_count="18">
+<div id="e03b4e21" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>target_schema <span class="op">=</span> pa.DataFrameSchema({</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"sex"</span>: pa.Column(</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">str</span>,</span>
@@ -1981,14 +2122,14 @@ dtype: int64</code></pre>
 </div>
 <p>For a numeric target, check the values you expect for its range or its mean instead. If you know the share of each class to expect, for example from the data’s documentation, a chi-square goodness-of-fit test (<code>scipy.stats.chisquare()</code>) is a stricter version of this check.</p>
 </section>
-<section id="no-anomalous-correlations" class="level3" data-number="39.3.3">
-<h3 data-number="39.3.3" class="anchored" data-anchor-id="no-anomalous-correlations"><span class="header-section-number">39.3.3</span> No anomalous correlations</h3>
+<section id="no-anomalous-correlations" class="level3">
+<h3 class="anchored" data-anchor-id="no-anomalous-correlations">No anomalous correlations</h3>
 <p>The last two items look at how the columns relate to each other. A feature whose correlation with the target is close to 1 may have been made from the target, which leaks the answer into the features. Two features whose correlation is close to 1 say the same thing twice. As <a href="../lectures/data-validation.html">Data validation</a> explains, these checks must only look at the training data, so we split the data first. To keep the example short, we drop the rows with missing values and take a random 75% of the rest as the training data:</p>
-<div id="e380d46c" class="cell" data-execution_count="19">
+<div id="c8a8f617" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>train <span class="op">=</span> penguins.dropna().sample(frac<span class="op">=</span><span class="fl">0.75</span>, random_state<span class="op">=</span><span class="dv">522</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>.corr()</code> only works on numbers, so we first turn the target into a column of 1s (male) and 0s (female). <code>corrwith()</code> then gives the correlation of every numeric column with the target:</p>
-<div id="ada9cfcf" class="cell" data-execution_count="20">
+<div id="c9ca09f8" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>is_male <span class="op">=</span> train[<span class="st">"sex"</span>].eq(<span class="st">"male"</span>).astype(<span class="bu">int</span>)</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>train.select_dtypes(<span class="st">"number"</span>).corrwith(is_male)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="20">
@@ -2001,7 +2142,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 <p>and <code>.corr()</code> gives the correlation of every pair of numeric columns:</p>
-<div id="cb5bc776" class="cell" data-execution_count="21">
+<div id="e60e27ba" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>train.select_dtypes(<span class="st">"number"</span>).corr()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="21">
 <div>
@@ -2067,7 +2208,7 @@ dtype: float64</code></pre>
 </div>
 <p>None of them is close to 1. The largest, between flipper length and body mass, is 0.88.</p>
 <p>To turn these into checks, we write a function for each that returns the largest correlation. The diagonal of the correlation matrix is each column with itself, which is always 1, so we mask it before we take the largest value. A check given to the <code>checks</code> argument of <code>pa.DataFrameSchema</code> receives the whole data frame, and it can return a single <code>True</code> or <code>False</code>:</p>
-<div id="92c2b8a2" class="cell" data-execution_count="22">
+<div id="50e0871f" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> max_feature_target_corr(df):</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    is_male <span class="op">=</span> df[<span class="st">"sex"</span>].eq(<span class="st">"male"</span>).astype(<span class="bu">int</span>)</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df.select_dtypes(<span class="st">"number"</span>).corrwith(is_male).<span class="bu">abs</span>().<span class="bu">max</span>()</span>
@@ -2099,7 +2240,7 @@ dtype: float64</code></pre>
 </div>
 </div>
 <p>The threshold of 0.9 is a choice we make, like the ranges in the schemas above, and so is what happens when a check fails. A feature that predicts the target almost perfectly may come from a mistake upstream, so that check raises an error. Two features that say the same thing are not wrong data, but they are worth a look, so <code>raise_warning=True</code> makes that check warn instead, and <code>validate</code> still returns the data frame. To see it, we add a copy of body mass in kilograms:</p>
-<div id="ca47b7f4" class="cell" data-execution_count="23">
+<div id="d2cdf431" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>train_with_copy <span class="op">=</span> train.assign(body_mass_kg<span class="op">=</span>train[<span class="st">"body_mass_g"</span>] <span class="op">/</span> <span class="dv">1000</span>)</span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>correlation_schema.validate(train_with_copy)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Validated, with a warning."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2113,8 +2254,8 @@ dtype: float64</code></pre>
 </div>
 </section>
 </section>
-<section id="learn-more" class="level2" data-number="39.4">
-<h2 data-number="39.4" class="anchored" data-anchor-id="learn-more"><span class="header-section-number">39.4</span> Learn more</h2>
+<section id="learn-more" class="level2">
+<h2 class="anchored" data-anchor-id="learn-more">Learn more</h2>
 <ul>
 <li>The <a href="https://pandera.readthedocs.io/en/stable/">Pandera documentation</a>. This chapter uses its pandas API, described in <a href="https://pandera.readthedocs.io/en/stable/dataframe_schemas.html">DataFrame schemas</a> and <a href="https://pandera.readthedocs.io/en/stable/checks.html">checks</a>. Pandera can also <a href="https://pandera.readthedocs.io/en/stable/polars.html">validate Polars data frames</a> with <code>import pandera.polars as pa</code>, using a very similar API.</li>
 <li>Two posit::conf workshops called “Data Science Workflows with Posit Tools: Python Focus” validate data with Pandera as one step of a full pipeline that loads raw data, tidies it, validates it, and writes it to a database.
@@ -2919,12 +3060,12 @@ dtype: float64</code></pre>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../lectures/data-validation-r-pointblank.html" class="pagination-link" aria-label="Data validation: R (pointblank)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Data validation: R (pointblank)</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Data validation: R (pointblank)</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../lectures/data-validation-python-deepchecks.html" class="pagination-link" aria-label="Data validation: Python (Deepchecks)">
-        <span class="nav-page-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Data validation: Python (Deepchecks)</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text">Data validation: Python (Deepchecks)</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -2933,4 +3074,4 @@ dtype: float64</code></pre>
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/UBC-DSCI/reproducible-and-trustworthy-workflows-for-data-science/blob/main/book/lectures/0730-data-validation-python-pandera.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/UBC-DSCI/reproducible-and-trustworthy-workflows-for-data-science/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
