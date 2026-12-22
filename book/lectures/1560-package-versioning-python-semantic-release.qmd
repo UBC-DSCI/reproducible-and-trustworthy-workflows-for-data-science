@@ -1,0 +1,95 @@
+---
+title: "Package versioning: Python (Python Semantic Release)"
+output-file: package-versioning-python-semantic-release.html
+aliases:
+  - package-versioning-python.html
+  - 214-python-gha-pypi-publish.html
+---
+
+## Learning Objectives {.unnumbered}
+
+{{< include ../learning_objectives/1560-package-versioning-python-semantic-release.qmd >}}
+
+## Python semantic-release
+
+When we want to finally publish our package,
+we still need to manage the metadata in the `pyproject.toml` file to make sure the `version` value is up to date.
+
+The Python Semantic Release (PSR) package can be used to help automatically bump your package versions:
+<https://python-semantic-release.readthedocs.io/en/latest/>
+
+It will auto-bump the respective major/minor/patch value
+based on specific keywords in your commit messages.
+These commit messages follow the [conventional commits](1514-conventional-commits.qmd) pattern: <https://www.conventionalcommits.org/en/v1.0.0/>
+
+Resources:
+
+- <https://py-pkgs.org/07-releasing-versioning#automatic-version-bumping>
+
+## How can we automate version bumping?
+
+Let's look at the step of the [`cd` job](1510-continuous-deployment.qmd) that does this:
+
+```yaml
+      - name: Use Python Semantic Release to prepare release
+        id: release
+        uses: python-semantic-release/python-semantic-release@v8.3.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+```
+
+PSR bumps the version in the `pyproject.toml` file.
+
+To understand how it works so that we can use it,
+we need to understand [semantic versioning](1512-semantic-versioning.qmd)
+and how to write [conventional commit messages](1514-conventional-commits.qmd).
+
+## Automatic version bumps and main branch protection
+
+If you have been working with main branch protection,
+you will need to change something to make `ci-cd.yml` work for continuous deployment.
+The reason for this is that this workflow (which bumps versions
+and deploys the package) is triggered to run **after** the pull request is merged to main.
+Therefore, when we bump the versions in the `pyproject.toml` file,
+we need to push these changes to the main branch;
+however, this is problematic given that we have set up main branch protection!
+
+What are we to do about this?
+
+### Solution 1
+
+Remove main branch protection.
+This is not the most ideal solution;
+however, it is a simple and practical one.
+
+### Possible solution 2
+
+(I say possible because this has yet to be formally documented by PSR,
+and is still just reported in an issue: <https://github.com/python-semantic-release/python-semantic-release/issues/311>.
+I have tested it and it works for me;
+see an example here: <https://github.com/ttimbers/pycounts_tt_2024/blob/main/.github/workflows/ci-cd.yml>)
+
+1. Create a new GitHub PAT (see [these docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)) with the [repo](https://docs.github.com/en/developers/apps/building-oauth-apps/scopes-for-oauth-apps#available-scopes) scope.
+
+2. Under **"Settings"**, click on **"Secrets and variables"** > **"Actions"**,
+   and then under **"Repository secrets"** click **"New repository secret"**
+   to create a new repository secret named `RELEASE_TOKEN`,
+   with the new GitHub PAT with repo scope as its value.
+
+3. Edit the `cd` job steps shown below (from `ci-cd.yml`) to use this token:
+
+```yaml
+...
+    - uses: actions/checkout@v3
+      with:
+        fetch-depth: 0
+        token: ${{ secrets.RELEASE_TOKEN }}
+...
+
+    - name: Use Python Semantic Release to prepare release
+      id: release
+      uses: python-semantic-release/python-semantic-release@v8.3.0
+      with:
+        github_token: ${{ secrets.RELEASE_TOKEN }}
+...
+```
