@@ -1,4 +1,4 @@
-.PHONY: help setup preview render clean publish
+.PHONY: help setup preview render clean chapters publish
 
 help: ## List the targets
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-8s %s\n", $$1, $$2}'
@@ -19,6 +19,9 @@ clean: ## Remove the rendered site and render leftovers
 	rm -rf book/lectures/*.log
 	rm -f book/lectures/penguins_to_fix.csv
 	rm -rf book/.quarto
+
+chapters: ## Rebuild book/courses.qmd (chapters by course) and check every view and syllabus
+	uv run python scripts/chapter_courses.py
 
 publish: ## No need: GitHub Actions publishes the book and PR previews
 	@echo "No need to publish manually: GitHub Actions does this for you."
