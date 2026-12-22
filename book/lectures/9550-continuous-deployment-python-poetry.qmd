@@ -12,7 +12,22 @@ for continuous deployment.
 This chapter is kept for reference, for projects that still use Poetry.
 :::
 
-### Some practical notes for usage in your packages
+Most of this chapter doesn't depend on Poetry, so it moved to the main chapters:
+
+- [Deploying and publishing packages](1510-continuous-deployment.qmd),
+  for the steps of a `cd` job, storing PyPI tokens as GitHub Secrets,
+  workflow permissions, and conditionals for when to run the job
+- [GitHub Actions](1320-github-actions.qmd), for GitHub Secrets and the `GITHUB_TOKEN`
+- [Semantic versioning](1512-semantic-versioning.qmd), with its case study
+- [Conventional commit messages](1514-conventional-commits.qmd)
+- [Publishing packages: Python](1516-publishing-packages-python.qmd),
+  for installing from GitHub and PyPI and submitting to PyPI and conda
+- [Package versioning: Python (Python Semantic Release)](1560-package-versioning-python-semantic-release.qmd),
+  for the version bump step and main branch protection
+
+What's left here is specific to Poetry.
+
+## Python Semantic Release with Poetry
 
 1. You must add the following to the tool section of your `pyproject.toml` file for this to work (note:
    the `py-pkgs-cookiecutter` adds this table if you choose to add `ci-cd` when you set it up):
@@ -29,10 +44,7 @@ This chapter is kept for reference, for projects that still use Poetry.
 
 2. Versions will **not** be bumped if conventional commits are not used.
 
-### Some practical notes for usage in your packages
-
-
-1. Automated version bumping can only work (as currently implemented in our cookiecutter) with versions in the `pyproject.toml` metadata (line 3).
+3. Automated version bumping can only work (as currently implemented in our cookiecutter) with versions in the `pyproject.toml` metadata (line 3).
    If you add a version elsewhere,
    it will not get bumped unless you specify the location
    in the `[tool.semantic_release]` table in `pyproject.toml`.
