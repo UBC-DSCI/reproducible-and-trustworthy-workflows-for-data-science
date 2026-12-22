@@ -77,6 +77,70 @@ And where we can't, we will automate as much as we can up until the point where 
 
 - Books and websites (e.g., [`jupyter-book`](https://jupyterbook.org/intro.html), [`bookdown`](https://bookdown.org/), [`distill` websites](https://pkgs.rstudio.com/distill/index.html))
 
+## Using GitHub Actions to perform CD for your Python package
+
+We will be building off what we learned last class
+about continuous integration with GitHub Actions for Python.
+What do we need to change to make continuous deployment work for our package?
+
+- set up correct permissions for `cd` job steps
+
+- add a conditional for when to run the job
+  (only if `ci` passes, and only if this is a commit to the `main` branch)
+
+- ensure the runner uses only one machine - Ubuntu
+
+- bump the version
+
+- build our package
+
+- publish to TestPyPI and PyPI
+
+- create a release on GitHub that corresponds to that version
+
+To publish to TestPyPI and PyPI, the `cd` job needs your tokens for both,
+stored as [GitHub Secrets](1320-github-actions.qmd#github-secrets).
+
+:::{.exercise}
+Add a secret to your `pycounts*` GitHub repository
+
+
+Let's learn how to add secrets to a GitHub repository.
+We'll do this by adding our `TEST_PYPI_API_TOKEN` and `PYPI_API_TOKEN` as secrets
+to our `pycounts*` GitHub repository
+so that we can automate the publishing of our package repositories.
+
+#### Steps
+
+1. Under **"Settings"**, click on **"Secrets and variables"** > **"Actions"**.
+
+2. Under **"Repository secrets"**, click **"New repository secret"**.
+
+3. Add `TEST_PYPI_API_TOKEN` as the secret name,
+   and paste your token
+   (which you previously saved from TestPyPI to a password manager) as the value.
+
+4. Repeat the steps above to add `PYPI_API_TOKEN` as a secret.
+:::
+
+## Setting permissions in the workflow file
+
+In addition to the tokens above, the `cd` job needs to have write permissions to do three things:
+
+1. Token authentication
+2. Edit the version number in `pyproject.toml`
+3. Create a new software release on GitHub
+
+To do this, we will use the `permissions` keyword in `ci-cd.yml` at the beginning of the `cd` job,
+setting both `id-token` and `contents` to `write`:
+
+```yaml
+ cd:
+    permissions:
+      id-token: write
+      contents: write
+```
+
 ## Conditionals for when to run the job
 
 We only want our `cd` job to run if certain conditions are true.
