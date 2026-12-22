@@ -1,0 +1,57 @@
+---
+title: "Conventional commit messages"
+output-file: conventional-commits.html
+---
+
+## Learning Objectives {.unnumbered}
+
+{{< include ../learning_objectives/1514-conventional-commits.qmd >}}
+
+## The conventional commit style
+
+[Python Semantic Release](https://python-semantic-release.readthedocs.io/en/latest/) by default uses a parser
+that works on the conventional (or Angular) commit message style, which is:
+
+```
+<type>(optional scope): succinct description of the change
+
+(optional body: the motivation for the change and contrast this with previous behavior)
+
+(optional footer: note BREAKING CHANGES here, as well as any issues to be closed)
+```
+
+How to affect semantic versioning with conventional commit messages:
+
+- a commit with the type `fix` leads to a patch version bump
+- a commit with the type `feat` leads to a minor version bump
+- a commit with a body or footer that starts with `BREAKING CHANGE:` leads to a major version bump,
+  and can be of any type (Note:
+  currently Python Semantic Release is broken for detecting these
+  on commits with Windows line endings,
+  which the GitHub pen tool commits also use.
+  The workaround fix is to use `!` after `feat`, for example:
+  `feat!: This describes the new feature and breaking changes` in addition to `BREAKING CHANGE: ...` in the footer.)
+
+:::{.callout-note}
+Commit types other than `fix` and `feat` are allowed.
+Recommended ones include `docs`, `style`, `refactor`, `test`, `ci`, and [others](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#type).
+However, only `fix` and `feat` result in version bumps using Python Semantic Release.
+:::
+
+### An example of a conventional commit message
+
+```bash
+git commit -m "feat(function_x): added the ability to initialize a project even if a pyproject.toml file exists"
+```
+
+What kind of version bump would this result in?
+
+### Another example of a conventional commit message
+
+```bash
+git commit -m 'feat!: change to use of `%>%` to add new layers to ggplot objects
+
+BREAKING CHANGE: `+` operator will no longer work for adding new layers to ggplot objects after this release'
+```
+
+What kind of version bump would this result in?
