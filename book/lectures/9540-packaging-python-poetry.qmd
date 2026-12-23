@@ -62,83 +62,8 @@ If you are interested in learning more,
 check out the [Python Packaging Tools guide](https://www.pyopensci.org/python-package-guide/package-structure-code/python-package-build-tools.html)
 from pyOpenSci.
 
-## Getting to know a `__init__.py` file's contents
-
-As mentioned earlier, this file can serve its essential package function of telling Python
-that this directory is a package by just existing and being empty.
-It can, however, serve other purposes.
-Let's discuss the code that exists in the `py-pkgs-cookiecutter` template.
-
-The `py-pkgs-cookiecutter` we used to create our `pycounts` package
-([Section 3.2.2](https://py-pkgs.org/03-how-to-package-a-python#creating-a-package-structure)) already populated our `__init__.py` file with this code for us:
-
-```python
-# read version from installed package
-from importlib.metadata import version
-__version__ = version("pycounts")
-```
-
-Because this code in `__init__.py` is executed
-when the package is imported
-(this is the case for all `__init__.py` files),
-we can ask for the package version with Python code like this:
-
-```python
-import pycounts
-pycounts.__version__
-```
-
-```python
-0.1.0
-```
-
-In the code in `__init__.py`, we get the version from the package metadata,
-which is derived from `pyproject.toml`.
-This allows us to only have to update the version of our package in one place
-when we bump to a new version.
-
-What other kinds of interesting things can we do with `__init__.py`?
-Well, we can use it to control the import behavior of a package.
-For example, there are currently only two main functions
-that users will commonly use from our `pycounts` package: `pycounts.count_words()`
-and `plotting.plot_words()`.
-Users have to type the full path to these functions to import them:
-
-```python
-from pycounts.pycounts import count_words
-from pycounts.plotting import plot_words
-```
-
-If we import those core functions in `pycounts`’s `__init__.py` file,
-which would bind them to the package namespace,
-we can make our users' experience of loading them easier!
-
-```python
-# read version from installed package
-from importlib.metadata import version
-__version__ = version(__name__)
-
-# populate package namespace
-from pycounts.pycounts import count_words
-from pycounts.plotting import plot_words
-```
-
-The functions are now bound to the pycounts namespace,
-so users can access them like this:
-
-```python
-import pycounts
-pycounts.count_words
-```
-
-```python
-<function count_words>
-
-```
-
-What is a namespace again?
-A “namespace” is a set of names that are used to identify
-and refer to objects of various kinds (source: [Wikipedia](https://en.wikipedia.org/wiki/Namespace)).
+The section on the `__init__.py` file doesn't depend on Poetry,
+so it moved to [Packaging: Python](1120-packaging-python.qmd).
 
 ## `docs/*` and `.github/workflows/ci-cd.yml`
 
