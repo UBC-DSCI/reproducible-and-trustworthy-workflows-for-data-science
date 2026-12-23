@@ -98,8 +98,19 @@ What do we need to change to make continuous deployment work for our package?
 
 The exercises publish to TestPyPI only,
 as [TestPyPI, for the exercises](1516-publishing-packages-python.qmd#testpypi-for-the-exercises) explains.
-To publish to TestPyPI, the `cd` job needs your TestPyPI token,
-stored as a [GitHub Secret](1320-github-actions.qmd#github-secrets).
+The `cd` job needs TestPyPI's permission to upload your package,
+and there are two ways to give it.
+An **API token** is a password you create on TestPyPI
+and store in your repository as a [GitHub Secret](1320-github-actions.qmd#github-secrets).
+**Trusted Publishing** needs no secret.
+You tell TestPyPI which GitHub repository and workflow may publish your package,
+and each run of that workflow gets a token that expires within 15 minutes.
+PyPI recommends Trusted Publishing,
+because there is no long-lived token to leak.
+
+:::: {.panel-tabset group="publish-auth"}
+
+## API token
 
 :::{.exercise}
 Add a secret to your `pycounts*` GitHub repository
@@ -121,11 +132,43 @@ so that we can automate the publishing of our package repositories.
    (which you previously saved from TestPyPI to a password manager) as the value.
 :::
 
+## Trusted Publishing
+
+:::{.exercise}
+Add a trusted publisher on TestPyPI
+
+Your package isn't on TestPyPI yet,
+so you add a *pending* publisher,
+which creates the project the first time your workflow publishes to it.
+
+#### Steps
+
+1. On TestPyPI, open **Publishing** in your account's sidebar.
+
+2. Choose **GitHub** and fill in:
+   - your package's name, as in `pyproject.toml`;
+   - your GitHub username, as the repository's owner;
+   - your repository's name;
+   - the workflow's file name, `ci-cd.yml`.
+
+   Leave the environment name empty.
+
+3. In the "Publish to TestPyPI" step of your `ci-cd.yml`,
+   delete the `password` line.
+   Passing a password turns Trusted Publishing off.
+:::
+
+A pending publisher doesn't reserve the name.
+If someone else registers it on TestPyPI before your first upload,
+the pending publisher stops working.
+
+::::
+
 ## Setting permissions in the workflow file
 
-In addition to the token above, the `cd` job needs to have write permissions to do three things:
+The `cd` job also needs write permissions to do three things:
 
-1. Token authentication
+1. Request a short-lived token, which only Trusted Publishing needs
 2. Edit the version number in `pyproject.toml`
 3. Create a new software release on GitHub
 
@@ -226,14 +269,20 @@ To deploy to PyPI as well as TestPyPI:
    that no one on PyPI has yet
    (see [Naming your package](1120-packaging-python.qmd#naming-your-package)).
 
-3. In your PyPI account settings, go to the **API tokens** section,
+Then give the `cd` job permission to upload to PyPI:
+
+::: {.panel-tabset group="publish-auth"}
+
+## API token
+
+1. In your PyPI account settings, go to the **API tokens** section,
    select **Add API token**,
    and save the token to a password manager.
 
-4. Add the token to your GitHub repository as a secret named `PYPI_API_TOKEN`,
+2. Add the token to your GitHub repository as a secret named `PYPI_API_TOKEN`,
    the same way you added `TEST_PYPI_API_TOKEN`.
 
-5. In the `cd` job of `ci-cd.yml`,
+3. In the `cd` job of `ci-cd.yml`,
    add a step that publishes to PyPI
    after the steps that publish to TestPyPI and test the install:
 
@@ -244,6 +293,30 @@ To deploy to PyPI as well as TestPyPI:
            with:
              password: ${{ secrets.PYPI_API_TOKEN }}
    ```
+
+## Trusted Publishing
+
+1. On PyPI, open **Publishing** in your account's sidebar,
+   and add a pending GitHub publisher with the same details you gave TestPyPI.
+   PyPI's publishers are separate from TestPyPI's.
+
+2. In the `cd` job of `ci-cd.yml`,
+   add a step that publishes to PyPI
+   after the steps that publish to TestPyPI and test the install.
+   It has no `password`:
+
+   ```{.yaml filename="ci-cd.yml"}
+         - name: Publish to PyPI
+           uses: pypa/gh-action-pypi-publish@release/v1
+           if: steps.release.outputs.released == 'true'
+   ```
+
+PyPI also strongly recommends a GitHub environment for the job that publishes,
+which can, for example, require someone to approve each upload.
+See [Adding a Trusted Publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)
+in PyPI's documentation.
+
+:::
 
 With TestPyPI first,
 a release that fails to upload or install from TestPyPI
