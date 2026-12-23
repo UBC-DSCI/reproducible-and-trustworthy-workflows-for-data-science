@@ -12,8 +12,9 @@ Each course reads the book through its **view**:
 a navbar entry and a sidebar file in `book/_sidebars/`.
 The 522 and 524 syllabi, in their own repositories, also link chapters by URL.
 A page that two sidebars list shows only the first one `book/_quarto.yml` loads.
-They load in course order (521, 522, 524), then the full book,
+They load in the order 521, 524, 522, then the full book,
 which is the default for every page no course lists.
+So the pages 522 and 524 share show 524's sidebar.
 
 The **chapter map**, `book/courses.qmd`, is the checkmark table that shows:
 which courses use each chapter.
