@@ -92,19 +92,21 @@ What do we need to change to make continuous deployment work for our package?
 
 - build our package
 
-- publish to TestPyPI and PyPI
+- publish to TestPyPI
 
 - create a release on GitHub that corresponds to that version
 
-To publish to TestPyPI and PyPI, the `cd` job needs your tokens for both,
-stored as [GitHub Secrets](1320-github-actions.qmd#github-secrets).
+The exercises publish to TestPyPI only,
+as [TestPyPI, for the exercises](1516-publishing-packages-python.qmd#testpypi-for-the-exercises) explains.
+To publish to TestPyPI, the `cd` job needs your TestPyPI token,
+stored as a [GitHub Secret](1320-github-actions.qmd#github-secrets).
 
 :::{.exercise}
 Add a secret to your `pycounts*` GitHub repository
 
 
 Let's learn how to add secrets to a GitHub repository.
-We'll do this by adding our `TEST_PYPI_API_TOKEN` and `PYPI_API_TOKEN` as secrets
+We'll do this by adding our `TEST_PYPI_API_TOKEN` as a secret
 to our `pycounts*` GitHub repository
 so that we can automate the publishing of our package repositories.
 
@@ -117,13 +119,11 @@ so that we can automate the publishing of our package repositories.
 3. Add `TEST_PYPI_API_TOKEN` as the secret name,
    and paste your token
    (which you previously saved from TestPyPI to a password manager) as the value.
-
-4. Repeat the steps above to add `PYPI_API_TOKEN` as a secret.
 :::
 
 ## Setting permissions in the workflow file
 
-In addition to the tokens above, the `cd` job needs to have write permissions to do three things:
+In addition to the token above, the `cd` job needs to have write permissions to do three things:
 
 1. Token authentication
 2. Edit the version number in `pyproject.toml`
@@ -187,6 +187,64 @@ let's convert each **step** to a human-readable explanation:
 > Note: I filled in the steps we went over last class,
 > so you can just fill in the new stuff.
 
+:::{.callout-note title="Leave out the step that publishes to PyPI"}
+The cookiecutter's `cd` job also has a step named "Publish to PyPI",
+which needs a `PYPI_API_TOKEN` secret.
+In your own package's `ci-cd.yml`, delete that step,
+so the exercises publish to TestPyPI only.
+[Deploying to PyPI](#deploying-to-pypi) shows how to add it back
+for a real project.
+:::
+
 ### Demo of continuous deployment!
 
 - <https://github.com/ttimbers/pycounts_tt_2024>
+
+## Deploying to PyPI
+
+The exercises stop at TestPyPI.
+This part covers the extra steps for deploying a package to PyPI,
+for when you have a real package to share.
+
+:::{.callout-warning title="Only for a real project you plan to maintain"}
+Deploy to PyPI only a package you plan to maintain.
+A package on PyPI takes its name for everyone,
+and other people may start to install it and depend on it.
+PyPI also never accepts a file name twice,
+even after you delete the file,
+so every upload needs a version number you haven't uploaded before.
+:::
+
+To deploy to PyPI as well as TestPyPI:
+
+1. Make an account on [PyPI](https://pypi.org/),
+   separate from your TestPyPI account,
+   and verify your email address.
+
+2. Give your package a name you'll keep,
+   without the username and year,
+   that no one on PyPI has yet
+   (see [Naming your package](1120-packaging-python.qmd#naming-your-package)).
+
+3. In your PyPI account settings, go to the **API tokens** section,
+   select **Add API token**,
+   and save the token to a password manager.
+
+4. Add the token to your GitHub repository as a secret named `PYPI_API_TOKEN`,
+   the same way you added `TEST_PYPI_API_TOKEN`.
+
+5. In the `cd` job of `ci-cd.yml`,
+   add a step that publishes to PyPI
+   after the steps that publish to TestPyPI and test the install:
+
+   ```{.yaml filename="ci-cd.yml"}
+         - name: Publish to PyPI
+           uses: pypa/gh-action-pypi-publish@release/v1
+           if: steps.release.outputs.released == 'true'
+           with:
+             password: ${{ secrets.PYPI_API_TOKEN }}
+   ```
+
+With TestPyPI first,
+a release that fails to upload or install from TestPyPI
+stops the job before anything reaches PyPI.
