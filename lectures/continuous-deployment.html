@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,8 +71,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../lectures/versioning-and-publishing.html" rel="next">
-<link href="../parts/cd.html" rel="prev">
+<link href="../lectures/continuous-deployment-python-uv.html" rel="next">
+<link href="../lectures/github-actions-case-study-python.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -86,20 +121,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-div.callout-definition.callout {
-  border-left-color: #8A6D2B;
-}
-div.callout-definition.callout-style-default .callout-header {
-  background-color: rgba(138, 109, 43, 0.13);
-}
-div.callout-definition .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-definition.callout-style-default .callout-icon::before, div.callout-definition.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f518' !important;
-  background-image: none;
-}
 div.callout-exercise.callout {
   border-left-color: #1C5F2E;
 }
@@ -140,6 +161,20 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
   font-weight: 900;
   font-style: normal;
   content: '\f542' !important;
+  background-image: none;
+}
+div.callout-definition.callout {
+  border-left-color: #8A6D2B;
+}
+div.callout-definition.callout-style-default .callout-header {
+  background-color: rgba(138, 109, 43, 0.13);
+}
+div.callout-definition .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-definition.callout-style-default .callout-icon::before, div.callout-definition.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f518' !important;
   background-image: none;
 }
 </style>
@@ -335,12 +370,16 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
+    <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Full book</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../521/index.html"> 
 <span class="menu-text">DSCI 521</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../524/index.html" aria-current="page"> 
+<span class="menu-text">DSCI 524</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -362,7 +401,7 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/cd.html">Continuous Deployment and Publishing</a></li><li class="breadcrumb-item"><a href="../lectures/continuous-deployment.html">Deploying and publishing packages</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/continuous-deployment.html">Week 3</a></li><li class="breadcrumb-item"><a href="../lectures/continuous-deployment.html">Deploying and publishing packages</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -376,119 +415,16 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Welcome</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../courses.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Chapters by course</span></a>
+  <a href="../524/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">DSCI 524: Collaborative Software Development</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../parts/intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Introduction</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Introduction">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Week 1</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/data-science-workflows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How do reproducible and trustworthy workflows impact data science?</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/bash-shell.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to the Bash Shell</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/asking-questions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Asking Effective Questions</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/version-control.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Version Control with Git</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Version Control with Git">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/ssh-authentication.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SSH for authentication</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/git-basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Git basics: a review</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/git-merge-conflicts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Merge conflicts</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/git-ignore.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ignoring files with <code>.gitignore</code></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/git-history.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Going back in time with Git</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/git-branches.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Git branches</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/collaborating-on-github.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-3-label">Collaborating on GitHub</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Collaborating on GitHub">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/github-pull-requests.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pull requests</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/github-code-review.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Code review on GitHub</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/branching-workflows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Branching workflows: GitHub flow and Git flow</span></a>
-  </div>
-</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/github-project-management.html" class="sidebar-item-text sidebar-link">
@@ -497,344 +433,10 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/github-branch-protection.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Main branch protection</span></a>
+  <a href="../lectures/github-code-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Code review on GitHub</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/project-organization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-4-label">Project Organization</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Project Organization">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/filenames-project-organization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Filenames and data science project organization, Integrated development environments</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/virtual-environments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-5-label">Virtual Environments</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Virtual Environments">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual environments</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual environments: Python (uv)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-install.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: installing uv and managing Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-projects.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: projects</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: <code>uv run</code> and activating an environment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-sharing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: sharing and managing an environment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-jupyter-scripts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: JupyterLab and standalone scripts</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-exact-pins.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: pinning exact versions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: rendering Quarto documents</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-uv-other-systems.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">uv: working with other Python systems</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-r-renv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual environments: R (renv)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-r-renv-description.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">renv: declaring packages in <code>DESCRIPTION</code></span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/containers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-6-label">Containers</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Containers">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to containerization</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-running.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Using and running containers</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-building.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Customizing and building containers</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python packages with uv in an image</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-renv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">R packages with renv in an image</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-uv-renv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python and R in one image</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-docker-compose.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Containers: Docker Compose</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-ssh-positron.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Working in a container over ssh with Positron</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-platforms.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Building images for several platforms</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-home-lab.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Containers outside class</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/data-validation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-7-label">Data Validation</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Data Validation">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/data-validation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data validation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/data-validation-r-pointblank.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data validation: R (pointblank)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/data-validation-python-pandera.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data validation: Python (Pandera)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/data-validation-python-deepchecks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data validation: Python (Deepchecks)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/data-validation-python-pointblank.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data validation: Python (pointblank)</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/scripts-and-reports.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Scripts and Reports</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true" aria-label="Toggle section: Scripts and Reports">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/scripts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Non-interactive scripts</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/scripts-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Non-interactive scripts: R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/scripts-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Non-interactive scripts: Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/reproducible-reports-quarto.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reproducible reports: Quarto</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/semantic-line-breaks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Writing prose with semantic line breaks</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/pipelines.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-9-label">Pipelines</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="true" aria-label="Toggle section: Pipelines">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/pipelines-scripts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data analysis pipelines with scripts</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/pipelines-make.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data analysis pipelines with GNU Make</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/software-testing-for-data-science.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Software Testing for Data Science</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true" aria-label="Toggle section: Software Testing for Data Science">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/testing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to testing code for data science</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/testing-r-testthat.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Testing: R (testthat)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/testing-python-pytest.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Testing: Python (pytest)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/testing-images.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Testing: images</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/testing-images-python-altair.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Testing images: Python (Altair)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/testing-quality.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Testing: evaluating test suite quality</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/packaging.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">Packaging</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true" aria-label="Toggle section: Packaging">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/packaging.html" class="sidebar-item-text sidebar-link">
@@ -853,35 +455,14 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
  <span class="menu-text">Packaging: Python (uv)</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/packaging-python-hatch.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Packaging: Python (Hatch)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/packaging-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Packaging: R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/packaging-tool-philosophies.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Packaging: R and Python tool philosophies</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../parts/testing-packages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">Testing Packages</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="true" aria-label="Toggle section: Testing Packages">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Week 2</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-testing-python-pytest.html" class="sidebar-item-text sidebar-link">
@@ -894,17 +475,6 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
  <span class="menu-text">Package coverage: Python</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/ci.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-13-label">Continuous Integration</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="true" aria-label="Toggle section: Continuous Integration">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/continuous-integration.html" class="sidebar-item-text sidebar-link">
@@ -935,23 +505,38 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
  <span class="menu-text">Case study: Python CI workflow (<code>pypkgs-cookiecutter</code>’s <code>ci.yml</code>)</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/github-actions-case-study-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Case study: R CI workflow (a simplified <code>check-release.yaml</code>)</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../parts/package-documentation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-14-label">Package Documentation</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="true" aria-label="Toggle section: Package Documentation">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Week 3</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/continuous-deployment.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Deploying and publishing packages</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+ <span class="menu-text">lectures/1515-versioning-and-publishing.qmd</span>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/continuous-deployment-python-uv.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Continuous deployment: Python (uv)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+ <span class="menu-text">lectures/1560-package-versioning-python.qmd</span>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectures/copyright-licenses.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Copyright and licenses</span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-documentation-python-sphinx.html" class="sidebar-item-text sidebar-link">
@@ -964,322 +549,50 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
  <span class="menu-text">Package documentation: Python (Great Docs)</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/package-documentation-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Package documentation: R</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../parts/cd.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-15-label">Continuous Deployment and Publishing</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="true" aria-label="Toggle section: Continuous Deployment and Publishing">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Week 4</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/continuous-deployment.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Deploying and publishing packages</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/versioning-and-publishing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Versioning and publishing packages</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/continuous-deployment-python-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Continuous deployment: Python (uv)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/continuous-deployment-python-hatch-quartodoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Continuous deployment: Python (Hatch and quartodoc)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/continuous-deployment-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Continuous deployment: R</span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../lectures/package-peer-review.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Package peer review</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/package-versioning-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Package versioning: Python</span></a>
-  </div>
-</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../parts/licenses-copyright.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-16-label">Licenses and Copyright</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="true" aria-label="Toggle section: Licenses and Copyright">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Optional: R packaging</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/copyright-licenses.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Copyright and licenses</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/wrap-up.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-17-label">Wrap Up</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="true" aria-label="Toggle section: Wrap Up">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/reproducibility-wrap-up.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Workflows for reproducible and trustworthy data science wrap-up</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/from-521.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-18-label">From DSCI 521, being merged</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="true" aria-label="Toggle section: From DSCI 521, being merged">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-mdstools-bash-filesystem.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to MDS software and Bash</span></a>
+  <a href="../lectures/packaging-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Packaging: R</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/521-git-github-ssh-basic-workflow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to version control with Git and GitHub</span></a>
+  <a href="../lectures/testing-r-testthat.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Testing: R (testthat)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/521-appendix-week1-review.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Week 1 Review</span></a>
+  <a href="../lectures/github-actions-case-study-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case study: R CI workflow (a simplified <code>check-release.yaml</code>)</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectures/521-quarto-github-pages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to Quarto and Github Pages</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-rmarkdown-quarto-slides-ghpages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quarto, RMarkdown, and Jupyter Slides</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-git-history-merge-conflicts-stash.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Git: History, Conflicts, and Ignores</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-rstudio-projects-notebooks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RStudio Projects and Literate Programming Documents</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-virtual-environments-uv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual Environments: Python + uv</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-virtual-environments-renv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual Environments: R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-regex-filenames-project-organization.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Organization of Data Science projects and some useful tools</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-regex.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction to Regular Expressions (RegEx)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-appendix-git_config.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Git Configuration</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-appendix-semantic_line_breaks.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Semantic Line Breaks</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-appendix-rmarkdown_tips.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">R Markdown Tips</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-appendix-xaringan_slides.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Xaringan Slides</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-virtual-environments-conda.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual Environments: Python + Conda</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/521-appendix-mds_conda_environment.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">MDS Conda Python Environment</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/appendix.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-19-label">Appendix</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="true" aria-label="Toggle section: Appendix">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/book-conventions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Conventions in the Book</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/jupyterlab-orientation-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">JupyterLab Orientation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/rstudio-orientation-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">RStudio Orientation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/positron-orientation-intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Positron Orientation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/functions-python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Defining functions in Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/functions-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Defining functions in R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/non-standard-evaluation-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Non-standard evaluation in R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/reproducible-reports-rmarkdown-jupyter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reproducible reports: R Markdown and Jupyter</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/quarto-github-pages.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quarto and GitHub Pages</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../parts/archive.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-20-label">Archive</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="true" aria-label="Toggle section: Archive">
-              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
-            </button> 
-      </div>
-      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-conda.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual environments: Python (conda)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/virtual-environments-python-conda-lock.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Virtual environments: Python (conda-lock)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/containers-building-conda.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Building images with conda</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/packaging-python-poetry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Packaging: Python (Poetry)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/continuous-deployment-python-poetry.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Continuous deployment: Python (Poetry)</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../lectures/package-documentation-python-quartodoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Package documentation: Python (quartodoc)</span></a>
+  <a href="../lectures/package-documentation-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Package documentation: R</span></a>
   </div>
 </li>
       </ul>
@@ -1294,7 +607,7 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../parts/cd.html">Continuous Deployment and Publishing</a></li><li class="breadcrumb-item"><a href="../lectures/continuous-deployment.html">Deploying and publishing packages</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../lectures/continuous-deployment.html">Week 3</a></li><li class="breadcrumb-item"><a href="../lectures/continuous-deployment.html">Deploying and publishing packages</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Deploying and publishing packages</h1>
 </div>
@@ -1321,8 +634,6 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 <li>Explain why continuous deployment is superior to manually deploying software</li>
 <li>Store and use GitHub Actions credentials safely via GitHub Secrets</li>
 <li>Use GitHub Actions to set up automated deployment of Python packages upon push to the main branch</li>
-<li>Explain semantic versioning, and define what constitutes patch, minor, major, and breaking changes</li>
-<li>Write conventional commit messages that are useful for semantic release</li>
 <li>Publish Python packages to TestPyPI</li>
 <li>Publish R packages to GitHub and document how to install them via <code>devtools::install_github</code></li>
 </ol>
@@ -1359,6 +670,95 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 <li><p>Books and websites (e.g., <a href="https://jupyterbook.org/intro.html"><code>jupyter-book</code></a>, <a href="https://bookdown.org/"><code>bookdown</code></a>, <a href="https://pkgs.rstudio.com/distill/index.html"><code>distill</code> websites</a>)</p></li>
 </ul>
 </section>
+<section id="using-github-actions-to-perform-cd-for-your-python-package" class="level2">
+<h2 class="anchored" data-anchor-id="using-github-actions-to-perform-cd-for-your-python-package">Using GitHub Actions to perform CD for your Python package</h2>
+<p>We will be building off what we learned last class about continuous integration with GitHub Actions for Python. What do we need to change to make continuous deployment work for our package?</p>
+<ul>
+<li><p>set up correct permissions for <code>cd</code> job steps</p></li>
+<li><p>add a conditional for when to run the job (only if <code>ci</code> passes, and only if this is a commit to the <code>main</code> branch)</p></li>
+<li><p>ensure the runner uses only one machine - Ubuntu</p></li>
+<li><p>bump the version (with <a href="../lectures/package-versioning-python-semantic-release.html">Python Semantic Release</a>)</p></li>
+<li><p>build our package</p></li>
+<li><p>publish to TestPyPI</p></li>
+<li><p>create a release on GitHub that corresponds to that version</p></li>
+</ul>
+<p>The exercises publish to TestPyPI only, as <a href="../lectures/publishing-packages-python.html#testpypi-for-the-exercises">TestPyPI, for the exercises</a> explains. The <code>cd</code> job needs TestPyPI’s permission to upload your package, and there are two ways to give it. An <strong>API token</strong> is a password you create on TestPyPI and store in your repository as a <a href="../lectures/github-actions.html#github-secrets">GitHub Secret</a>. <strong>Trusted Publishing</strong> needs no secret. You tell TestPyPI which GitHub repository and workflow may publish your package, and each run of that workflow gets a token that expires within 15 minutes. PyPI recommends Trusted Publishing, because there is no long-lived token to leak.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="publish-auth">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">API token</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Trusted Publishing</a></li></ul>
+<div class="tab-content" data-group="publish-auth">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="callout callout-style-default callout-exercise callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exercise</span>Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add a secret to your <code>pycounts*</code> GitHub repository</p>
+<p>Let’s learn how to add secrets to a GitHub repository. We’ll do this by adding our <code>TEST_PYPI_API_TOKEN</code> as a secret to our <code>pycounts*</code> GitHub repository so that we can automate the publishing of our package repositories.</p>
+<section id="steps" class="level4">
+<h4 class="anchored" data-anchor-id="steps">Steps</h4>
+<ol type="1">
+<li><p>Under <strong>“Settings”</strong>, click on <strong>“Secrets and variables”</strong> &gt; <strong>“Actions”</strong>.</p></li>
+<li><p>Under <strong>“Repository secrets”</strong>, click <strong>“New repository secret”</strong>.</p></li>
+<li><p>Add <code>TEST_PYPI_API_TOKEN</code> as the secret name, and paste your token (which you previously saved from TestPyPI to a password manager) as the value.</p></li>
+</ol>
+</section>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="callout callout-style-default callout-exercise callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Exercise</span>Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Add a trusted publisher on TestPyPI</p>
+<p>Your package isn’t on TestPyPI yet, so you add a <em>pending</em> publisher, which creates the project the first time your workflow publishes to it.</p>
+<section id="steps-1" class="level4">
+<h4 class="anchored" data-anchor-id="steps-1">Steps</h4>
+<ol type="1">
+<li><p>On TestPyPI, open <strong>Publishing</strong> in your account’s sidebar.</p></li>
+<li><p>Choose <strong>GitHub</strong> and fill in:</p>
+<ul>
+<li>your package’s name, as in <code>pyproject.toml</code>;</li>
+<li>your GitHub username, as the repository’s owner;</li>
+<li>your repository’s name;</li>
+<li>the workflow’s file name, <code>ci-cd.yml</code>.</li>
+</ul>
+<p>Leave the environment name empty.</p></li>
+<li><p>In the “Publish to TestPyPI” step of your <code>ci-cd.yml</code>, delete the <code>password</code> line. Passing a password turns Trusted Publishing off.</p></li>
+</ol>
+</section>
+</div>
+</div>
+<p>A pending publisher doesn’t reserve the name. If someone else registers it on TestPyPI before your first upload, the pending publisher stops working.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="setting-permissions-in-the-workflow-file" class="level2">
+<h2 class="anchored" data-anchor-id="setting-permissions-in-the-workflow-file">Setting permissions in the workflow file</h2>
+<p>The <code>cd</code> job also needs write permissions to do three things:</p>
+<ol type="1">
+<li>Request a short-lived token, which only Trusted Publishing needs</li>
+<li>Edit the version number in <code>pyproject.toml</code></li>
+<li>Create a new software release on GitHub</li>
+</ol>
+<p>To do this, we will use the <code>permissions</code> keyword in <code>ci-cd.yml</code> at the beginning of the <code>cd</code> job, setting both <code>id-token</code> and <code>contents</code> to <code>write</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at"> </span><span class="fu">cd</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> write</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 <section id="conditionals-for-when-to-run-the-job" class="level2">
 <h2 class="anchored" data-anchor-id="conditionals-for-when-to-run-the-job">Conditionals for when to run the job</h2>
 <p>We only want our <code>cd</code> job to run if certain conditions are true. These are:</p>
@@ -1392,15 +792,89 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
 <blockquote class="blockquote">
 <p>Note: I filled in the steps we went over last class, so you can just fill in the new stuff.</p>
 </blockquote>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Leave out the step that publishes to PyPI
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The cookiecutter’s <code>cd</code> job also has a step named “Publish to PyPI”, which needs a <code>PYPI_API_TOKEN</code> secret. In your own package’s <code>ci-cd.yml</code>, delete that step, so the exercises publish to TestPyPI only. <a href="#deploying-to-pypi">Deploying to PyPI</a> shows how to add it back for a real project.</p>
+</div>
+</div>
 </section>
 <section id="demo-of-continuous-deployment" class="level3">
 <h3 class="anchored" data-anchor-id="demo-of-continuous-deployment">Demo of continuous deployment!</h3>
 <ul>
 <li><a href="https://github.com/ttimbers/pycounts_tt_2024" class="uri">https://github.com/ttimbers/pycounts_tt_2024</a></li>
 </ul>
-
-
 </section>
+</section>
+<section id="deploying-to-pypi" class="level2">
+<h2 class="anchored" data-anchor-id="deploying-to-pypi">Deploying to PyPI</h2>
+<p>The exercises stop at TestPyPI. This part covers the extra steps for deploying a package to PyPI, for when you have a real package to share.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Only for a real project you plan to maintain
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Deploy to PyPI only a package you plan to maintain. A package on PyPI takes its name for everyone, and other people may start to install it and depend on it. PyPI also never accepts a file name twice, even after you delete the file, so every upload needs a version number you haven’t uploaded before.</p>
+</div>
+</div>
+<p>To deploy to PyPI as well as TestPyPI:</p>
+<ol type="1">
+<li><p>Make an account on <a href="https://pypi.org/">PyPI</a>, separate from your TestPyPI account, and verify your email address.</p></li>
+<li><p>Give your package a name you’ll keep, without the username and year, that no one on PyPI has yet (see <a href="../lectures/packaging-python.html#naming-your-package">Naming your package</a>).</p></li>
+</ol>
+<p>Then give the <code>cd</code> job permission to upload to PyPI:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="publish-auth">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">API token</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Trusted Publishing</a></li></ul>
+<div class="tab-content" data-group="publish-auth">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<ol type="1">
+<li><p>In your PyPI account settings, go to the <strong>API tokens</strong> section, select <strong>Add API token</strong>, and save the token to a password manager.</p></li>
+<li><p>Add the token to your GitHub repository as a secret named <code>PYPI_API_TOKEN</code>, the same way you added <code>TEST_PYPI_API_TOKEN</code>.</p></li>
+<li><p>In the <code>cd</code> job of <code>ci-cd.yml</code>, add a step that publishes to PyPI after the steps that publish to TestPyPI and test the install:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>ci-cd.yml</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="ci-cd.yml"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Publish to PyPI</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> pypa/gh-action-pypi-publish@release/v1</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> steps.release.outputs.released == 'true'</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${{ secrets.PYPI_API_TOKEN }}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<ol type="1">
+<li><p>On PyPI, open <strong>Publishing</strong> in your account’s sidebar, and add a pending GitHub publisher with the same details you gave TestPyPI. PyPI’s publishers are separate from TestPyPI’s.</p></li>
+<li><p>In the <code>cd</code> job of <code>ci-cd.yml</code>, add a step that publishes to PyPI after the steps that publish to TestPyPI and test the install. It has no <code>password</code>:</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>ci-cd.yml</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="ci-cd.yml"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Publish to PyPI</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> pypa/gh-action-pypi-publish@release/v1</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">if</span><span class="kw">:</span><span class="at"> steps.release.outputs.released == 'true'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></li>
+</ol>
+<p>PyPI also strongly recommends a GitHub environment for the job that publishes, which can, for example, require someone to approve each upload. See <a href="https://docs.pypi.org/trusted-publishers/adding-a-publisher/">Adding a Trusted Publisher</a> in PyPI’s documentation.</p>
+</div>
+</div>
+</div>
+<p>With TestPyPI first, a release that fails to upload or install from TestPyPI stops the job before anything reaches PyPI.</p>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -2194,13 +1668,13 @@ div.callout-relevance-project.callout-style-default .callout-icon::before, div.c
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../parts/cd.html" class="pagination-link" aria-label="Continuous Deployment and Publishing">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Continuous Deployment and Publishing</span>
+      <a href="../lectures/github-actions-case-study-python.html" class="pagination-link" aria-label="Case study: Python CI workflow (`pypkgs-cookiecutter`'s `ci.yml`)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Case study: Python CI workflow (<code>pypkgs-cookiecutter</code>’s <code>ci.yml</code>)</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../lectures/versioning-and-publishing.html" class="pagination-link" aria-label="Versioning and publishing packages">
-        <span class="nav-page-text">Versioning and publishing packages</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../lectures/continuous-deployment-python-uv.html" class="pagination-link" aria-label="Continuous deployment: Python (uv)">
+        <span class="nav-page-text">Continuous deployment: Python (uv)</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
