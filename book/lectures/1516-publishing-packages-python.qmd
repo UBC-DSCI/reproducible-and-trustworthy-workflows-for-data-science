@@ -87,6 +87,82 @@ but QC is lower than it is for CRAN.
 
 - See [Deploying and publishing packages](1510-continuous-deployment.qmd), or the ["How to package a Python"](https://py-pkgs.org/03-how-to-package-a-python#) chapter of the *Python Packages* book.
 
+## TestPyPI, for the exercises
+
+[TestPyPI](https://test.pypi.org/) is a separate copy of PyPI for testing how to publish a package.
+Publish your exercise packages there, not on PyPI,
+so they don't take good names on PyPI
+or add to the clutter and burden on its infrastructure.
+
+We suggest naming your package as we listed in [Naming your package](1120-packaging-python.qmd#naming-your-package).
+The Python Packaging User Guide's [packaging tutorial](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
+also puts your username in its example package's name.
+
+TestPyPI has its own accounts, separate from PyPI's,
+and it occasionally deletes packages and accounts.
+
+### Installing a package from TestPyPI
+
+With pip, install your package from TestPyPI without its dependencies:
+
+```bash
+pip install --index-url https://test.pypi.org/simple/ --no-deps pycounts-ttimbers-2026
+```
+
+If your package has dependencies.
+Run `pip install` again with the same name and no index URL,
+to install everything your package depends on from PyPI:
+
+```bash
+pip install pycounts-ttimbers-2026
+```
+
+pip finds your package already installed,
+so it installs only the missing dependencies.
+`pip check` confirms that nothing is missing.
+
+:::{.callout-warning title="Install only your own package from TestPyPI"}
+TestPyPI doesn't have most of the packages yours depends on,
+and a package there with the same name as one on PyPI may be someone else's,
+or even malicious.
+So install only your own package from TestPyPI,
+and everything it depends on from PyPI.
+:::
+
+With uv, add TestPyPI to your project's `pyproject.toml` as an explicit index,
+which uv uses only for the packages you pin to it:
+
+```{.toml filename="pyproject.toml"}
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+explicit = true
+
+[tool.uv.sources]
+pycounts-ttimbers-2026 = { index = "testpypi" }
+```
+
+Then add your package as usual,
+and uv takes everything it depends on from PyPI:
+
+```bash
+uv add pycounts-ttimbers-2026
+```
+
+:::{.callout-note title="Publishing a real package to PyPI"}
+The exercises stop at TestPyPI.
+When a package is ready for other people to use,
+publishing it to PyPI works the same way, with three differences:
+
+- PyPI needs its own account, because TestPyPI accounts don't carry over.
+- The package needs a name you'll keep, without the username and year,
+  that no one on PyPI has yet.
+- The upload goes to PyPI instead of TestPyPI,
+  with a PyPI token or a trusted publisher on PyPI.
+
+[Deploying to PyPI](1510-continuous-deployment.qmd#deploying-to-pypi) shows the steps.
+:::
+
 ## How to submit a package to conda
 
 - See the ["Publish your Python package that is on PyPI to conda-forge"](https://www.pyopensci.org/python-package-guide/tutorials/publish-conda-forge.html) chapter of the Python packaging 101 documentation from pyOpenSci.
